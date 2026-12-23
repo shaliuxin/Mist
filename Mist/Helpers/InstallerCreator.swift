@@ -45,7 +45,7 @@ enum InstallerCreator {
         try await DirectoryRemover.remove(installer.temporaryInstallerURL)
 
         var argumentsArrays: [[String]] = []
-        
+
         let osVersion = ProcessInfo.processInfo.operatingSystemVersion
         if
             installer.highSierraOrNewer, !installer.bigSurOrNewer,
@@ -69,7 +69,7 @@ enum InstallerCreator {
             argumentsArrays += [
                 ["installer", "-pkg", packageURL.path, "-target", mountPoint.path]
             ]
-            
+
             // workaround for macOS High Sierra 10.13, macOS Mojave 10.14 and macOS Catalina 10.15
             if installer.highSierraOrNewer, !installer.bigSurOrNewer {
                 argumentsArrays += [

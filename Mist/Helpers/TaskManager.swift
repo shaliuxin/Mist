@@ -469,7 +469,7 @@ class TaskManager: ObservableObject {
                         LogManager.shared.log(.info, message: "Updating Property List '\(infoPlistURL.path)'...")
                         try PropertyListUpdater.update(infoPlistURL, key: "CFBundleShortVersionString", value: "12.6.03")
                     }
-                    
+
                     var createInstallMediaURLToUse: URL = installer.temporaryInstallerURL.appendingPathComponent(createInstallMediaAppendingPathComponent)
                     // Workaround to make OS X Mavericks 10.9 to macOS Catalina 10.15 createinstallmedia work on Apple Silicon
                     if
@@ -477,17 +477,17 @@ class TaskManager: ObservableObject {
                         architecture == .appleSilicon, !installer.bigSurOrNewer {
                         LogManager.shared.log(.info, message: "Copying '\(installer.temporaryInstallerURL.path)' to '\(temporaryInstallerWithAdHocCodeSignaturesURL.path)'...")
                         try FileManager.default.copyItem(at: installer.temporaryInstallerURL, to: temporaryInstallerWithAdHocCodeSignaturesURL)
-                        
+
                         LogManager.shared.log(.info, message: "Ad-hoc code signing '\(temporaryInstallerWithAdHocCodeSignaturesURL.path)'...")
                         try Codesigner.adHocCodesign(temporaryInstallerWithAdHocCodeSignaturesURL)
-                        
+
                         createInstallMediaURLToUse = temporaryInstallerWithAdHocCodeSignaturesURL.appendingPathComponent(createInstallMediaAppendingPathComponent)
                     }
 
                     // swiftlint:disable:next line_length
                     LogManager.shared.log(.info, message: "Creating macOS Installer in temporary Disk Image at mount point '\(installer.temporaryISOMountPointURL.path)' using createinstallmedia '\(createInstallMediaURLToUse.path)'...")
                     try await InstallMediaCreator.create(createInstallMediaURLToUse, mountPoint: installer.temporaryISOMountPointURL, sierraOrOlder: installer.sierraOrOlder)
-                    
+
                     if
                         let architecture: Architecture = Hardware.architecture,
                         architecture == .appleSilicon, !installer.bigSurOrNewer {
@@ -498,7 +498,7 @@ class TaskManager: ObservableObject {
                             LogManager.shared.log(.info, message: "Deleting '\(url.path)'...")
                             try FileManager.default.removeItem(at: url)
                         }
-                        
+
                         LogManager.shared.log(.info, message: "Copying '\(installer.temporaryInstallerURL.path)' to '\(installer.temporaryISOInstallerURL.path)'...")
                         try FileManager.default.copyItem(at: installer.temporaryInstallerURL, to: installer.temporaryISOInstallerURL)
                     }
