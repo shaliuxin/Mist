@@ -21,8 +21,6 @@ struct ContentView: View {
     @State private var firmwares: [Firmware] = []
     @State private var installers: [Installer] = []
     @State private var searchString: String = ""
-    @State private var openPanel: NSOpenPanel = .init()
-    @State private var savePanel: NSSavePanel = .init()
     @State private var copiedToClipboard: Bool = false
     @StateObject private var taskManager: TaskManager = .shared
     private var filteredFirmwares: [Firmware] {
@@ -91,12 +89,12 @@ struct ContentView: View {
                                 switch downloadType {
                                 case .firmware:
                                     ForEach(filteredFirmwares(for: releaseName)) { firmware in
-                                        ListRowFirmware(firmware: firmware, savePanel: $savePanel, copiedToClipboard: $copiedToClipboard, tasksInProgress: $tasksInProgress, taskManager: taskManager)
+                                        ListRowFirmware(firmware: firmware, copiedToClipboard: $copiedToClipboard, tasksInProgress: $tasksInProgress, taskManager: taskManager)
                                             .tag(firmware)
                                     }
                                 case .installer:
                                     ForEach(filteredInstallers(for: releaseName)) { installer in
-                                        ListRowInstaller(installer: installer, openPanel: $openPanel, tasksInProgress: $tasksInProgress, taskManager: taskManager)
+                                        ListRowInstaller(installer: installer, tasksInProgress: $tasksInProgress, taskManager: taskManager)
                                             .tag(installer)
                                     }
                                 }

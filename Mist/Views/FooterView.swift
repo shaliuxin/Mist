@@ -13,7 +13,7 @@ struct FooterView: View {
     var downloadType: DownloadType
     @Binding var firmwares: [Firmware]
     @Binding var installers: [Installer]
-    @State private var savePanel: NSSavePanel = .init()
+    @State private var exportPanel: NSSavePanel?
     @State private var exportListType: ExportListType = .json
     private let dateFormatter: DateFormatter = .init()
 
@@ -35,6 +35,9 @@ struct FooterView: View {
     private func export() {
         dateFormatter.dateFormat = "yyyy-MM-dd"
         let date: String = dateFormatter.string(from: Date())
+
+        let savePanel: NSSavePanel = .init()
+        exportPanel = savePanel
 
         savePanel.title = "Export \(downloadType.description) List"
         savePanel.prompt = "Export"
@@ -82,7 +85,7 @@ struct FooterView: View {
     }
 
     private func updateSavePanel() {
-        savePanel.allowedContentTypes = [exportListType.contentType]
+        exportPanel?.allowedContentTypes = [exportListType.contentType]
     }
 }
 

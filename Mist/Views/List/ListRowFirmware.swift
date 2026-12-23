@@ -16,13 +16,13 @@ struct ListRowFirmware: View {
     @AppStorage("retryDelay")
     private var retryDelay: Int = 30
     var firmware: Firmware
-    @Binding var savePanel: NSSavePanel
     @Binding var copiedToClipboard: Bool
     @Binding var tasksInProgress: Bool
     @ObservedObject var taskManager: TaskManager
     @State private var alertType: FirmwareAlertType = .compatibility
     @State private var showAlert: Bool = false
     @State private var showSavePanel: Bool = false
+    @State private var destinationURL: URL?
     @State private var downloading: Bool = false
     @State private var error: Error?
     private let length: CGFloat = 48
@@ -111,7 +111,7 @@ struct ListRowFirmware: View {
                 version: firmware.version,
                 build: firmware.build,
                 beta: firmware.beta,
-                destinationURL: savePanel.url,
+                destinationURL: destinationURL,
                 taskManager: taskManager
             )
         }
@@ -127,6 +127,7 @@ struct ListRowFirmware: View {
 
     private func save() {
         showSavePanel = false
+        let savePanel: NSSavePanel = .init()
         savePanel.title = "Download Firmware"
         savePanel.nameFieldStringValue = firmwareFilename.stringWithSubstitutions(name: firmware.name, version: firmware.version, build: firmware.build)
         savePanel.canCreateDirectories = true
@@ -136,11 +137,12 @@ struct ListRowFirmware: View {
         _ = Task {
             let response: NSApplication.ModalResponse = savePanel.runModal()
 
-            guard response == .OK else {
+            guard response == .OK, let url: URL = savePanel.url else {
                 return
             }
 
-            taskManager.taskGroups = try TaskManager.taskGroups(for: firmware, destination: savePanel.url, retries: retries, delay: retryDelay)
+            destinationURL = url
+            taskManager.taskGroups = try TaskManager.taskGroups(for: firmware, destination: url, retries: retries, delay: retryDelay)
             downloading = true
             tasksInProgress = true
         }
@@ -174,6 +176,6 @@ struct ListRowFirmware: View {
 
 struct ListRowFirmware_Previews: PreviewProvider {
     static var previews: some View {
-        ListRowFirmware(firmware: .example, savePanel: .constant(NSSavePanel()), copiedToClipboard: .constant(false), tasksInProgress: .constant(false), taskManager: .shared)
+        ListRowFirmware(firmware: .example, copiedToClipboard: .constant(false), tasksInProgress: .constant(false), taskManager: .shared)
     }
 }

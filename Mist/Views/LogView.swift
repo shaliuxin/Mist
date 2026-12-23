@@ -13,7 +13,6 @@ struct LogView: View {
     var logEntries: [LogEntry]
     @State private var selectedLogEntries: Set<LogEntry.ID> = []
     @State private var searchString: String = ""
-    @State private var savePanel: NSSavePanel = .init()
     private let dateFormatter: DateFormatter = .init()
     private var filteredLogEntries: [LogEntry] {
         let filteredLogEntries: [LogEntry] = switch detailLevel {
@@ -87,6 +86,7 @@ struct LogView: View {
         dateFormatter.dateFormat = "yyyy-MM-dd_HH-mm-ss"
         let date: String = dateFormatter.string(from: Date())
 
+        let savePanel: NSSavePanel = .init()
         savePanel.title = "Export Mist Log"
         savePanel.prompt = "Export"
         savePanel.nameFieldStringValue = "Mist Log \(date).log"

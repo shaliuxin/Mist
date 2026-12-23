@@ -11,7 +11,6 @@ struct SettingsInstallersCacheView: View {
     @Binding var cacheDownloads: Bool
     @Binding var cacheDirectory: String
     @State private var cacheSize: UInt64 = 0
-    @State private var openPanel: NSOpenPanel = .init()
     @State private var installers: [Installer] = []
     @State private var selectedInstallerId: String?
     @State private var showAlert: Bool = false
@@ -87,6 +86,7 @@ struct SettingsInstallersCacheView: View {
     }
 
     private func selectCacheDirectory() {
+        let openPanel: NSOpenPanel = .init()
         openPanel.prompt = "Select"
         openPanel.canCreateDirectories = true
         openPanel.canChooseFiles = false

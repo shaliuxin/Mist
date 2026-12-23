@@ -38,7 +38,6 @@ struct ListRowInstaller: View {
     @AppStorage("retryDelay")
     private var retryDelay: Int = 30
     var installer: Installer
-    @Binding var openPanel: NSOpenPanel
     @Binding var tasksInProgress: Bool
     @ObservedObject var taskManager: TaskManager
     @State private var alertType: InstallerAlertType = .compatibility
@@ -46,6 +45,7 @@ struct ListRowInstaller: View {
     @State private var sheetType: InstallerSheetType = .download
     @State private var showSheet: Bool = false
     @State private var showOpenPanel: Bool = false
+    @State private var destinationURL: URL?
     @State private var exports: [InstallerExportType] = []
     @State private var volume: InstallerVolume?
     @State private var error: Error?
@@ -128,7 +128,7 @@ struct ListRowInstaller: View {
                     version: installer.version,
                     build: installer.build,
                     beta: installer.beta,
-                    destinationURL: openPanel.url,
+                    destinationURL: destinationURL,
                     taskManager: taskManager
                 )
             case .volumeSelection:
@@ -160,6 +160,7 @@ struct ListRowInstaller: View {
 
     private func open() {
         showOpenPanel = false
+        let openPanel: NSOpenPanel = .init()
         openPanel.title = "Download Installer"
         openPanel.canChooseFiles = false
         openPanel.canChooseDirectories = true
@@ -171,13 +172,14 @@ struct ListRowInstaller: View {
         _ = Task {
             let response: NSApplication.ModalResponse = openPanel.runModal()
 
-            guard response == .OK else {
+            guard response == .OK, let url: URL = openPanel.url else {
                 return
             }
 
+            destinationURL = url
             taskManager.taskGroups = try TaskManager.taskGroups(
                 for: installer,
-                destination: openPanel.url,
+                destination: url,
                 exports: exports,
                 cacheDownloads: cacheDownloads,
                 cacheDirectory: cacheDirectory,
@@ -349,6 +351,6 @@ struct ListRowInstaller: View {
 
 struct ListRowInstaller_Previews: PreviewProvider {
     static var previews: some View {
-        ListRowInstaller(installer: .example, openPanel: .constant(NSOpenPanel()), tasksInProgress: .constant(false), taskManager: .shared)
+        ListRowInstaller(installer: .example, tasksInProgress: .constant(false), taskManager: .shared)
     }
 }
