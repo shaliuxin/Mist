@@ -44,7 +44,9 @@ enum InstallerCreator {
 
         try await DirectoryRemover.remove(installer.temporaryInstallerURL)
 
-        var argumentsArrays: [[String]] = []
+        // File merges are performed directly by the app: the privileged helper is a separate
+        // unsigned/ad-hoc daemon and can be denied write access by TCC to user-mounted volumes.
+        var commands: [(arguments: [String], runsLocally: Bool)] = []
 
         let osVersion = ProcessInfo.processInfo.operatingSystemVersion
         if
@@ -54,35 +56,35 @@ enum InstallerCreator {
             let installAssistantExpansionDirectory = installerCacheDirectoryURL.appendingPathComponent("InstallAssistantAuto")
             let payloadInstallerApp = installAssistantExpansionDirectory.appendingPathComponent("Payload/\(installer.applicationName).app")
             let sharedSupportDirectory = payloadInstallerApp.appendingPathComponent("Contents/SharedSupport")
-            argumentsArrays += [
-                ["pkgutil", "--expand-full", packageURL.path, installAssistantExpansionDirectory.path],
-                ["cp", installerCacheDirectoryURL.appendingPathComponent("AppleDiagnostics.chunklist").path, sharedSupportDirectory.path],
-                ["cp", installerCacheDirectoryURL.appendingPathComponent("AppleDiagnostics.dmg").path, sharedSupportDirectory.path],
-                ["cp", installerCacheDirectoryURL.appendingPathComponent("BaseSystem.chunklist").path, sharedSupportDirectory.path],
-                ["cp", installerCacheDirectoryURL.appendingPathComponent("BaseSystem.dmg").path, sharedSupportDirectory.path],
-                ["cp", installerCacheDirectoryURL.appendingPathComponent("InstallESDDmg.pkg").path, sharedSupportDirectory.appendingPathComponent("InstallESD.dmg").path],
-                ["ditto", payloadInstallerApp.path, mountPoint.appendingPathComponent("Applications").appendingPathComponent("\(installer.applicationName).app").path],
-                ["rm", "-r", installAssistantExpansionDirectory.path]
+            commands += [
+                (["pkgutil", "--expand-full", packageURL.path, installAssistantExpansionDirectory.path], false),
+                (["cp", installerCacheDirectoryURL.appendingPathComponent("AppleDiagnostics.chunklist").path, sharedSupportDirectory.path], false),
+                (["cp", installerCacheDirectoryURL.appendingPathComponent("AppleDiagnostics.dmg").path, sharedSupportDirectory.path], false),
+                (["cp", installerCacheDirectoryURL.appendingPathComponent("BaseSystem.chunklist").path, sharedSupportDirectory.path], false),
+                (["cp", installerCacheDirectoryURL.appendingPathComponent("BaseSystem.dmg").path, sharedSupportDirectory.path], false),
+                (["cp", installerCacheDirectoryURL.appendingPathComponent("InstallESDDmg.pkg").path, sharedSupportDirectory.appendingPathComponent("InstallESD.dmg").path], false),
+                (["ditto", payloadInstallerApp.path, mountPoint.appendingPathComponent("Applications").appendingPathComponent("\(installer.applicationName).app").path], true),
+                (["rm", "-r", installAssistantExpansionDirectory.path], false)
             ]
         } else {
             // Use /usr/sbin/installer for macOS < 15.6
-            argumentsArrays += [
-                ["installer", "-pkg", packageURL.path, "-target", mountPoint.path]
+            commands += [
+                (["installer", "-pkg", packageURL.path, "-target", mountPoint.path], false)
             ]
 
             // workaround for macOS High Sierra 10.13, macOS Mojave 10.14 and macOS Catalina 10.15
             if installer.highSierraOrNewer, !installer.bigSurOrNewer {
-                argumentsArrays += [
-                    ["ditto", "/Applications/\(installer.applicationName).app", "\(mountPoint.path)/Applications/\(installer.applicationName).app"],
-                    ["rm", "-r", "/Applications/\(installer.applicationName).app"]
+                commands += [
+                    (["ditto", "/Applications/\(installer.applicationName).app", "\(mountPoint.path)/Applications/\(installer.applicationName).app"], true),
+                    (["rm", "-r", "/Applications/\(installer.applicationName).app"], false)
                 ]
             }
 
             // workaround for macOS Catalina 10.15 and newer
             if installer.catalinaOrNewer {
-                argumentsArrays += [
-                    ["ditto", "\(mountPoint.path)Applications", "\(mountPoint.path)/Applications"],
-                    ["rm", "-r", "\(mountPoint.path)Applications"]
+                commands += [
+                    (["ditto", "\(mountPoint.path)Applications", "\(mountPoint.path)/Applications"], true),
+                    (["rm", "-r", "\(mountPoint.path)Applications"], false)
                 ]
             }
         }
@@ -90,12 +92,31 @@ enum InstallerCreator {
         let variables: [String: String] = ["CM_BUILD": "CM_BUILD"]
         let client: XPCClient = .forMachService(named: .helperIdentifier)
 
-        for arguments in argumentsArrays {
-            let request: HelperToolCommandRequest = .init(type: .installer, arguments: arguments, environment: variables)
-            let response: HelperToolCommandResponse = try await client.sendMessage(request, to: XPCRoute.commandRoute)
+        for command in commands {
+            let response: HelperToolCommandResponse
+
+            if command.runsLocally {
+                response = try await executeLocally(command.arguments, environment: variables)
+            } else {
+                let request: HelperToolCommandRequest = .init(type: .installer, arguments: command.arguments, environment: variables)
+                response = try await client.sendMessage(request, to: XPCRoute.commandRoute)
+            }
 
             guard response.terminationStatus == 0 else {
                 throw MistError.invalidTerminationStatus(status: response.terminationStatus, output: response.standardOutput, error: response.standardError)
+            }
+        }
+    }
+
+    private static func executeLocally(_ arguments: [String], environment variables: [String: String]) async throws -> HelperToolCommandResponse {
+        try await withCheckedThrowingContinuation { continuation in
+            DispatchQueue.global(qos: .userInitiated).async {
+                do {
+                    let response: HelperToolCommandResponse = try ShellExecutor().execute(arguments, environment: variables)
+                    continuation.resume(returning: response)
+                } catch {
+                    continuation.resume(throwing: error)
+                }
             }
         }
     }
