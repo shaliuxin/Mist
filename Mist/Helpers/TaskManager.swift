@@ -250,7 +250,7 @@ class TaskManager: ObservableObject {
             ),
             (
                 section: .bootableInstaller,
-                tasks: bootableInstallerTasks(for: installer, volume: volume)
+                tasks: bootableInstallerTasks(for: installer, temporaryDirectory: temporaryDirectoryURL, volume: volume)
             ),
             (
                 section: .cleanup,
@@ -587,9 +587,13 @@ class TaskManager: ObservableObject {
         return tasks
     }
 
-    private static func bootableInstallerTasks(for installer: Installer, volume: InstallerVolume) -> [MistTask] {
-        let createInstallMediaURL: URL = installer.temporaryInstallerURL.appendingPathComponent("Contents/Resources/createinstallmedia")
+    private static func bootableInstallerTasks(for installer: Installer, temporaryDirectory temporaryDirectoryURL: URL, volume: InstallerVolume) -> [MistTask] {
+        let createInstallMediaAppendingPathComponent: String = "Contents/Resources/createinstallmedia"
+        let createInstallMediaURL: URL = installer.temporaryInstallerURL.appendingPathComponent(createInstallMediaAppendingPathComponent)
         let mountPointURL: URL = .init(fileURLWithPath: volume.path)
+        let installerNameAppendingPathComponent: String = installer.applicationName + ".app" // Same name for ad-hoc signed app allows installer to boot without modifying plists
+        let temporaryInstallerWithAdHocCodeSignaturesURL: URL = temporaryDirectoryURL.appendingPathComponent(installerNameAppendingPathComponent)
+        let bootableInstallerURL: URL = mountPointURL.deletingLastPathComponent().appendingPathComponent(installer.applicationName).appendingPathComponent(installerNameAppendingPathComponent)
         return [
             MistTask(type: .create, description: "Bootable Installer") {
                 // Workaround to make macOS Sierra 10.12 createinstallmedia work
@@ -599,8 +603,38 @@ class TaskManager: ObservableObject {
                     try PropertyListUpdater.update(infoPlistURL, key: "CFBundleShortVersionString", value: "12.6.03")
                 }
 
-                LogManager.shared.log(.info, message: "Creating Bootable Installer at mount point '\(mountPointURL.path)' using createinstallmedia '\(createInstallMediaURL.path)'...")
-                try await InstallMediaCreator.create(createInstallMediaURL, mountPoint: mountPointURL, sierraOrOlder: installer.sierraOrOlder)
+                var createInstallMediaURLToUse: URL = createInstallMediaURL
+
+                // Workaround to make OS X Mavericks 10.9 to macOS Catalina 10.15 createinstallmedia work on Apple Silicon
+                if
+                    let architecture: Architecture = Hardware.architecture,
+                    architecture == .appleSilicon, !installer.bigSurOrNewer {
+                    LogManager.shared.log(.info, message: "Copying '\(installer.temporaryInstallerURL.path)' to '\(temporaryInstallerWithAdHocCodeSignaturesURL.path)'...")
+                    try FileManager.default.copyItem(at: installer.temporaryInstallerURL, to: temporaryInstallerWithAdHocCodeSignaturesURL)
+
+                    LogManager.shared.log(.info, message: "Ad-hoc code signing '\(temporaryInstallerWithAdHocCodeSignaturesURL.path)'...")
+                    try Codesigner.adHocCodesign(temporaryInstallerWithAdHocCodeSignaturesURL)
+
+                    createInstallMediaURLToUse = temporaryInstallerWithAdHocCodeSignaturesURL.appendingPathComponent(createInstallMediaAppendingPathComponent)
+                }
+
+                LogManager.shared.log(.info, message: "Creating Bootable Installer at mount point '\(mountPointURL.path)' using createinstallmedia '\(createInstallMediaURLToUse.path)'...")
+                try await InstallMediaCreator.create(createInstallMediaURLToUse, mountPoint: mountPointURL, sierraOrOlder: installer.sierraOrOlder)
+
+                if
+                    let architecture: Architecture = Hardware.architecture,
+                    architecture == .appleSilicon, !installer.bigSurOrNewer {
+                    for url in [
+                        temporaryInstallerWithAdHocCodeSignaturesURL,
+                        bootableInstallerURL
+                    ] where FileManager.default.fileExists(atPath: url.path) {
+                        LogManager.shared.log(.info, message: "Deleting '\(url.path)'...")
+                        try FileManager.default.removeItem(at: url)
+                    }
+
+                    LogManager.shared.log(.info, message: "Copying '\(installer.temporaryInstallerURL.path)' to '\(bootableInstallerURL.path)'...")
+                    try FileManager.default.copyItem(at: installer.temporaryInstallerURL, to: bootableInstallerURL)
+                }
             }
         ]
     }
