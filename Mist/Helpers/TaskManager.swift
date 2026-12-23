@@ -504,21 +504,20 @@ class TaskManager: ObservableObject {
                     }
                 },
                 MistTask(type: .unmount, description: "temporary Disk Image") {
-                    if FileManager.default.fileExists(atPath: installer.temporaryISOMountPointURL.path) {
-                        LogManager.shared.log(.info, message: "Unmounting temporary Disk Image at mount point '\(installer.temporaryISOMountPointURL.path)'...")
-                        try await DiskImageUnmounter.unmount(installer.temporaryISOMountPointURL)
+                    var mountPointURLs: [URL] = installer.temporaryISOMountPointURLs
+
+                    if let major: Substring = installer.version.split(separator: ".").first {
+                        mountPointURLs.append(.init(fileURLWithPath: "/Volumes/Install macOS \(major) beta"))
                     }
 
-                    guard let major: Substring = installer.version.split(separator: ".").first else {
-                        return
-                    }
-
-                    let url: URL = .init(fileURLWithPath: "/Volumes/Install macOS \(major) beta")
-
-                    if FileManager.default.fileExists(atPath: url.path) {
+                    for url in mountPointURLs where FileManager.default.fileExists(atPath: url.path) {
                         LogManager.shared.log(.info, message: "Unmounting temporary Disk Image at mount point '\(url.path)'...")
                         try await DiskImageUnmounter.unmount(url)
                     }
+
+                    // Make sure the image is fully detached even if its volume was renamed,
+                    // otherwise converting it to an ISO fails with "Resource temporarily unavailable".
+                    try await DiskImageUnmounter.unmountImage(at: temporaryImageURL)
                 },
                 MistTask(type: .convert, description: "temporary Disk Image to ISO") {
                     LogManager.shared.log(.info, message: "Converting temporary Disk Image '\(temporaryImageURL.path)' to ISO '\(temporaryCDRURL.path)'...")

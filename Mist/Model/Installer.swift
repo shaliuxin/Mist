@@ -785,8 +785,25 @@ struct Installer: Decodable, Hashable, Identifiable {
         return discoveredURL
     }
 
+    /// The mount point used for the temporary ISO disk image.
+    ///
+    /// `createinstallmedia` renames the target volume after the installer application
+    /// (eg. `Install macOS 27 Golden Gate`), so the image is attached under that name up front.
     var temporaryISOMountPointURL: URL {
-        URL(fileURLWithPath: "/Volumes/Install \(name)")
+        URL(fileURLWithPath: "/Volumes/\(applicationName)")
+    }
+
+    /// Every mount point the temporary ISO disk image may be mounted at, including the
+    /// volume name used before `createinstallmedia` renames it.
+    var temporaryISOMountPointURLs: [URL] {
+        var urls: [URL] = [temporaryISOMountPointURL]
+        let legacyURL: URL = .init(fileURLWithPath: "/Volumes/Install \(name)")
+
+        if legacyURL.path != temporaryISOMountPointURL.path {
+            urls.append(legacyURL)
+        }
+
+        return urls
     }
 
     var temporaryISOInstallerURL: URL {
