@@ -14,6 +14,7 @@ struct SettingsGeneralHelperView: View {
     @State private var availableInfoPropertyList: HelperToolInfoPropertyList?
     @State private var installedInfoPropertyList: HelperToolInfoPropertyList?
     @State private var installed: Bool = false
+    @State private var disabled: Bool = false
     @State private var processing: Bool = false
     @State private var showAlert: Bool = false
     @State private var error: Error?
@@ -29,12 +30,20 @@ struct SettingsGeneralHelperView: View {
         return "Installed (\(version.major).\(version.minor).\(version.patch))"
     }
 
+    private var disabledHint: String {
+        "launchd has marked the Privileged Helper Tool as disabled. Run the following command in Terminal, then quit and relaunch Mist:\n\nsudo launchctl enable system/\(String.helperIdentifier)"
+    }
+
     private var errorMessage: String {
+        let message: String
+
         if let error: BlessError = error as? BlessError {
-            return error.description
+            message = error.description
+        } else {
+            message = error?.localizedDescription ?? ""
         }
 
-        return error?.localizedDescription ?? ""
+        return disabled ? "\(message)\n\n\(disabledHint)" : message
     }
 
     var body: some View {
@@ -56,6 +65,12 @@ struct SettingsGeneralHelperView: View {
                 .disabled(installed || processing)
             }
             FooterText("The Mist Privileged Helper Tool is required to perform Administrator tasks when downloading macOS Firmwares and creating macOS Installers.")
+            if disabled {
+                Text(disabledHint)
+                    .font(.caption)
+                    .foregroundColor(.orange)
+                    .textSelection(.enabled)
+            }
         }
         .onAppear {
             verifyInstallationStatus()
@@ -95,6 +110,7 @@ struct SettingsGeneralHelperView: View {
         availableInfoPropertyList = try? HelperToolInfoPropertyList(from: PrivilegedHelperTool.availableURL)
         installedInfoPropertyList = try? HelperToolInfoPropertyList(from: PrivilegedHelperTool.installedURL)
         installed = PrivilegedHelperTool.isInstalled()
+        disabled = !installed && PrivilegedHelperTool.isDisabled()
     }
 }
 

@@ -749,16 +749,48 @@ struct Installer: Decodable, Hashable, Identifiable {
         URL(fileURLWithPath: "/Volumes/\(id)")
     }
 
+    /// The name of the installer app bundle produced by Apple's installer package.
+    var applicationName: String {
+        // Apple includes the major version in the bundle name for macOS 27 Golden Gate.
+        if version.range(of: "^27", options: .regularExpression) != nil {
+            return "Install macOS 27 Golden Gate\(beta ? " beta" : "")"
+        }
+
+        return "Install \(name)"
+    }
+
+    /// The installer app bundle inside the temporary disk image.
+    ///
+    /// Falls back to discovering the actual app bundle on the mounted volume when
+    /// the expected name differs from the one created by Apple's installer package.
     var temporaryInstallerURL: URL {
-        temporaryDiskImageMountPointURL.appendingPathComponent("Applications/Install \(name).app")
+        let expectedURL: URL = temporaryDiskImageMountPointURL.appendingPathComponent("Applications/\(applicationName).app")
+
+        guard !FileManager.default.fileExists(atPath: expectedURL.path) else {
+            return expectedURL
+        }
+
+        let applicationsURL: URL = temporaryDiskImageMountPointURL.appendingPathComponent("Applications")
+
+        guard
+            let contents: [URL] = try? FileManager.default.contentsOfDirectory(at: applicationsURL, includingPropertiesForKeys: nil),
+            let discoveredURL: URL = contents.first(where: { url in
+                url.pathExtension == "app"
+                    && url.lastPathComponent.hasPrefix("Install ")
+                    && FileManager.default.fileExists(atPath: url.appendingPathComponent("Contents/Resources/createinstallmedia").path)
+            }) else {
+            return expectedURL
+        }
+
+        return discoveredURL
     }
 
     var temporaryISOMountPointURL: URL {
         URL(fileURLWithPath: "/Volumes/Install \(name)")
     }
-    
+
     var temporaryISOInstallerURL: URL {
-        temporaryISOMountPointURL.appendingPathComponent("Install \(name).app")
+        temporaryISOMountPointURL.appendingPathComponent("\(applicationName).app")
     }
 
     var dictionary: [String: Any] {

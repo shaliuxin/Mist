@@ -52,7 +52,7 @@ enum InstallerCreator {
             (osVersion.majorVersion > 15 || (osVersion.majorVersion == 15 && osVersion.minorVersion >= 6)) {
             // Use special method for macOS >= 15.6
             let installAssistantExpansionDirectory = installerCacheDirectoryURL.appendingPathComponent("InstallAssistantAuto")
-            let payloadInstallerApp = installAssistantExpansionDirectory.appendingPathComponent("Payload/Install \(installer.name).app")
+            let payloadInstallerApp = installAssistantExpansionDirectory.appendingPathComponent("Payload/\(installer.applicationName).app")
             let sharedSupportDirectory = payloadInstallerApp.appendingPathComponent("Contents/SharedSupport")
             argumentsArrays += [
                 ["pkgutil", "--expand-full", packageURL.path, installAssistantExpansionDirectory.path],
@@ -61,7 +61,7 @@ enum InstallerCreator {
                 ["cp", installerCacheDirectoryURL.appendingPathComponent("BaseSystem.chunklist").path, sharedSupportDirectory.path],
                 ["cp", installerCacheDirectoryURL.appendingPathComponent("BaseSystem.dmg").path, sharedSupportDirectory.path],
                 ["cp", installerCacheDirectoryURL.appendingPathComponent("InstallESDDmg.pkg").path, sharedSupportDirectory.appendingPathComponent("InstallESD.dmg").path],
-                ["ditto", payloadInstallerApp.path, mountPoint.appendingPathComponent("Applications").appendingPathComponent("Install \(installer.name).app").path],
+                ["ditto", payloadInstallerApp.path, mountPoint.appendingPathComponent("Applications").appendingPathComponent("\(installer.applicationName).app").path],
                 ["rm", "-r", installAssistantExpansionDirectory.path]
             ]
         } else {
@@ -73,8 +73,8 @@ enum InstallerCreator {
             // workaround for macOS High Sierra 10.13, macOS Mojave 10.14 and macOS Catalina 10.15
             if installer.highSierraOrNewer, !installer.bigSurOrNewer {
                 argumentsArrays += [
-                    ["ditto", "/Applications/Install \(installer.name).app", "\(mountPoint.path)/Applications/Install \(installer.name).app"],
-                    ["rm", "-r", "/Applications/Install \(installer.name).app"]
+                    ["ditto", "/Applications/\(installer.applicationName).app", "\(mountPoint.path)/Applications/\(installer.applicationName).app"],
+                    ["rm", "-r", "/Applications/\(installer.applicationName).app"]
                 ]
             }
 

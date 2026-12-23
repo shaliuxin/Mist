@@ -12,8 +12,8 @@ class DownloadManager: NSObject, ObservableObject {
     private var task: URLSessionDownloadTask?
     private var progress: Progress = .init()
     var currentValue: Double {
-        // ponytail: clamp to 1.0 - Progress.fractionCompleted can exceed 1.0 when the
-        // server sends more bytes than the expected Content-Length (e.g. resumed downloads)
+        // Progress.fractionCompleted can exceed 1.0 when a server delivers more bytes than
+        // the expected Content-Length (e.g. resumed downloads), so clamp it at the source.
         min(progress.fractionCompleted, 1)
     }
 

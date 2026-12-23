@@ -58,4 +58,24 @@ enum PrivilegedHelperTool {
             return false
         }
     }
+
+    /// Determines if launchd has marked the Privileged Helper Tool as disabled.
+    ///
+    /// While disabled, `SMJobBless` refuses to install or load the helper tool.
+    ///
+    /// - Returns: `true` if the Privileged Helper Tool is disabled in launchd, otherwise `false`.
+    static func isDisabled() -> Bool {
+        do {
+            let arguments: [String] = ["launchctl", "print-disabled", "system"]
+            let response: HelperToolCommandResponse = try ShellExecutor().execute(arguments)
+
+            guard response.terminationStatus == 0, let output: String = response.standardOutput else {
+                return false
+            }
+
+            return output.contains("\"\(String.helperIdentifier)\" => disabled")
+        } catch {
+            return false
+        }
+    }
 }

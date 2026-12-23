@@ -367,7 +367,7 @@ class TaskManager: ObservableObject {
                     }
 
                     let source: URL = mountPointURL.appendingPathComponent("Applications/Install macOS \(major) beta.app")
-                    let destination: URL = mountPointURL.appendingPathComponent("Applications/Install \(installer.name).app")
+                    let destination: URL = mountPointURL.appendingPathComponent("Applications/\(installer.applicationName).app")
 
                     guard FileManager.default.fileExists(atPath: source.path) else {
                         return
@@ -403,7 +403,6 @@ class TaskManager: ObservableObject {
         temporaryDirectory temporaryDirectoryURL: URL
     ) -> [MistTask] {
         let imageDirectoryURL: URL = temporaryDirectoryURL.appendingPathComponent(installer.id)
-        let applicationURL: URL = imageDirectoryURL.appendingPathComponent(installer.temporaryInstallerURL.lastPathComponent)
         let temporaryImageURL: URL = temporaryDirectoryURL.appendingPathComponent("\(installer.id).dmg")
         let imageURL: URL = destinationURL.appendingPathComponent(filename.stringWithSubstitutions(name: installer.name, version: installer.version, build: installer.build))
         var tasks: [MistTask] = [
@@ -412,8 +411,10 @@ class TaskManager: ObservableObject {
                 try await DirectoryCreator.create(imageDirectoryURL)
             },
             MistTask(type: .copy, description: "macOS Installer to temporary Disk Image directory") {
-                LogManager.shared.log(.info, message: "Copying macOS Installer '\(installer.temporaryInstallerURL.path)' to temporary Disk Image directory '\(applicationURL.path)'...")
-                try await FileCopier.copy(installer.temporaryInstallerURL, to: applicationURL)
+                let installerURL: URL = installer.temporaryInstallerURL
+                let applicationURL: URL = imageDirectoryURL.appendingPathComponent(installerURL.lastPathComponent)
+                LogManager.shared.log(.info, message: "Copying macOS Installer '\(installerURL.path)' to temporary Disk Image directory '\(applicationURL.path)'...")
+                try await FileCopier.copy(installerURL, to: applicationURL)
             },
             MistTask(type: .create, description: "Disk Image") {
                 LogManager.shared.log(.info, message: "Creating Disk Image '\(temporaryImageURL.path)' from '\(imageDirectoryURL.path)'...")
@@ -447,10 +448,9 @@ class TaskManager: ObservableObject {
     private static func isoTasks(for installer: Installer, filename: String, destination destinationURL: URL, temporaryDirectory temporaryDirectoryURL: URL) -> [MistTask] {
         let temporaryImageURL: URL = temporaryDirectoryURL.appendingPathComponent("\(installer.id).dmg")
         let createInstallMediaAppendingPathComponent: String = "Contents/Resources/createinstallmedia"
-        let createInstallMediaURL: URL = installer.temporaryInstallerURL.appendingPathComponent(createInstallMediaAppendingPathComponent)
         let temporaryCDRURL: URL = temporaryDirectoryURL.appendingPathComponent("\(installer.id).cdr")
         let isoURL: URL = destinationURL.appendingPathComponent(filename.stringWithSubstitutions(name: installer.name, version: installer.version, build: installer.build))
-        let temporaryInstallerWithAdHocCodeSignaturesURL: URL = temporaryDirectoryURL.appendingPathComponent("Install \(installer.name).app") // Same name for ad-hoc signed app allows ISO to boot without modifying plists
+        let temporaryInstallerWithAdHocCodeSignaturesURL: URL = temporaryDirectoryURL.appendingPathComponent("\(installer.applicationName).app") // Same name for ad-hoc signed app allows ISO to boot without modifying plists
 
         if installer.mavericksOrNewer {
             return [
@@ -470,7 +470,7 @@ class TaskManager: ObservableObject {
                         try PropertyListUpdater.update(infoPlistURL, key: "CFBundleShortVersionString", value: "12.6.03")
                     }
                     
-                    var createInstallMediaURLToUse: URL = createInstallMediaURL
+                    var createInstallMediaURLToUse: URL = installer.temporaryInstallerURL.appendingPathComponent(createInstallMediaAppendingPathComponent)
                     // Workaround to make OS X Mavericks 10.9 to macOS Catalina 10.15 createinstallmedia work on Apple Silicon
                     if
                         let architecture: Architecture = Hardware.architecture,
@@ -589,7 +589,6 @@ class TaskManager: ObservableObject {
 
     private static func bootableInstallerTasks(for installer: Installer, temporaryDirectory temporaryDirectoryURL: URL, volume: InstallerVolume) -> [MistTask] {
         let createInstallMediaAppendingPathComponent: String = "Contents/Resources/createinstallmedia"
-        let createInstallMediaURL: URL = installer.temporaryInstallerURL.appendingPathComponent(createInstallMediaAppendingPathComponent)
         let mountPointURL: URL = .init(fileURLWithPath: volume.path)
         let installerNameAppendingPathComponent: String = installer.applicationName + ".app" // Same name for ad-hoc signed app allows installer to boot without modifying plists
         let temporaryInstallerWithAdHocCodeSignaturesURL: URL = temporaryDirectoryURL.appendingPathComponent(installerNameAppendingPathComponent)
@@ -603,7 +602,7 @@ class TaskManager: ObservableObject {
                     try PropertyListUpdater.update(infoPlistURL, key: "CFBundleShortVersionString", value: "12.6.03")
                 }
 
-                var createInstallMediaURLToUse: URL = createInstallMediaURL
+                var createInstallMediaURLToUse: URL = installer.temporaryInstallerURL.appendingPathComponent(createInstallMediaAppendingPathComponent)
 
                 // Workaround to make OS X Mavericks 10.9 to macOS Catalina 10.15 createinstallmedia work on Apple Silicon
                 if
