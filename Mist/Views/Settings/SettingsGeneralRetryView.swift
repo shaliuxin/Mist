@@ -25,6 +25,6 @@ struct SettingsGeneralRetryView: View {
 
 struct SettingsGeneralRetryView_Previews: PreviewProvider {
     static var previews: some View {
-        SettingsGeneralRetryView(title: "Title", value: .constant(3), minimum: 1, maximum: 10, default: 5, description: "Description")
+        SettingsGeneralRetryView(title: L10n.string("Title"), value: .constant(3), minimum: 1, maximum: 10, default: 5, description: L10n.string("Description"))
     }
 }

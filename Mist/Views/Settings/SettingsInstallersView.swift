@@ -17,8 +17,8 @@ struct SettingsInstallersView: View {
     private let cacheDirectoryDefault: String = .cacheDirectory
     private let defaultCatalogs: [Catalog] = CatalogType.allCases.map { Catalog(type: $0, standard: true, customerSeed: false, developerSeed: false, publicSeed: false) }
     private let imageName: String = "Installer"
-    private let title: String = "Installers"
-    private let description: String = "macOS Installers are a collection of files that can be used to build macOS Installer **Applications**, **Disk Images**, **ISOs** and **Packages**."
+    private let title: String = L10n.string("Installers")
+    private let description: String = L10n.string("macOS Installers are a collection of files that can be used to build macOS Installer **Applications**, **Disk Images**, **ISOs** and **Packages**.")
 
     var body: some View {
         VStack(alignment: .leading) {

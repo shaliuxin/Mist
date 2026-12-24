@@ -33,6 +33,6 @@ struct FloatingAlert: View {
 
 struct FloatingAlert_Previews: PreviewProvider {
     static var previews: some View {
-        FloatingAlert(image: "list.bullet.clipboard.fill", message: "Copied to Clipboard")
+        FloatingAlert(image: "list.bullet.clipboard.fill", message: L10n.string("Copied to Clipboard"))
     }
 }

@@ -20,28 +20,42 @@ struct SettingsGeneralView: View {
     private var scheduledCheckInterval: Int = 86_400
     @AppStorage("appIcon")
     private var appIcon: AppIcon = .default
+    @ObservedObject var localization: LocalizationManager = .shared
     @ObservedObject var sparkleUpdater: SparkleUpdater
     private let enableNotificationsDefault: Bool = false
     private let retriesDefault: Int = 10
     private let retriesMinimum: Int = 0
     private let retriesMaximum: Int = 100
-    private let retriesDescription: String = "Number of attempts to retry downloading before failing."
+    private let retriesDescription: String = L10n.string("Number of attempts to retry downloading before failing.")
     private let retryDelayDefault: Int = 30
     private let retryDelayMinimum: Int = 1
     private let retryDelayMaximum: Int = 300
-    private let retryDelayDescription: String = "Number of seconds to wait before attempting to retry downloading."
+    private let retryDelayDescription: String = L10n.string("Number of seconds to wait before attempting to retry downloading.")
     private let enableAutomaticChecksDefault: Bool = true
     private let scheduledCheckIntervalDefault: Int = 86_400
     private let width: CGFloat = 150
 
     var body: some View {
         VStack(alignment: .leading) {
+            HStack {
+                Text(L10n.string("Language"))
+                Spacer()
+                Picker("", selection: $localization.language) {
+                    ForEach(AppLanguage.allCases) { language in
+                        Text(language.displayName)
+                            .tag(language)
+                    }
+                }
+                .frame(width: width)
+            }
+            FooterText(L10n.string("Choose the interface language. Automatic follows the preferred language of macOS."))
+            PaddedDivider()
             SettingsGeneralHelperView()
             PaddedDivider()
             SettingsGeneralNotificationsView(enableNotifications: $enableNotifications)
             PaddedDivider()
-            SettingsGeneralRetryView(title: "Retry attempts:", value: $retries, minimum: retriesMinimum, maximum: retriesMaximum, default: retriesDefault, description: retriesDescription)
-            SettingsGeneralRetryView(title: "Retry delay:", value: $retryDelay, minimum: retryDelayMinimum, maximum: retryDelayMaximum, default: retryDelayDefault, description: retryDelayDescription)
+            SettingsGeneralRetryView(title: L10n.string("Retry attempts:"), value: $retries, minimum: retriesMinimum, maximum: retriesMaximum, default: retriesDefault, description: retriesDescription)
+            SettingsGeneralRetryView(title: L10n.string("Retry delay:"), value: $retryDelay, minimum: retryDelayMinimum, maximum: retryDelayMaximum, default: retryDelayDefault, description: retryDelayDescription)
             PaddedDivider()
             SettingsGeneralUpdatesView(sparkleUpdater: sparkleUpdater, enable: $enableAutomaticChecks, interval: $scheduledCheckInterval, width: width)
             PaddedDivider()

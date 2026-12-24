@@ -16,7 +16,7 @@ enum InstallerExportType: String, CaseIterable, Identifiable {
     }
 
     var description: String {
-        rawValue
+        L10n.string(rawValue)
     }
 
     var systemName: String {

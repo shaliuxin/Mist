@@ -19,10 +19,10 @@ struct FooterView: View {
 
     var body: some View {
         HStack {
-            Toggle("Include Betas", isOn: $includeBetas)
-            Toggle("Only show compatible versions", isOn: $showCompatible)
+            Toggle(L10n.string("Include Betas"), isOn: $includeBetas)
+            Toggle(L10n.string("Only show compatible versions"), isOn: $showCompatible)
             Spacer()
-            Button("Export List...") {
+            Button(L10n.string("Export List...")) {
                 export()
             }
         }
@@ -39,9 +39,9 @@ struct FooterView: View {
         let savePanel: NSSavePanel = .init()
         exportPanel = savePanel
 
-        savePanel.title = "Export \(downloadType.description) List"
-        savePanel.prompt = "Export"
-        savePanel.nameFieldStringValue = "Mist \(downloadType.description) \(date)"
+        savePanel.title = L10n.string("Export %@ List", downloadType.localizedDescription)
+        savePanel.prompt = L10n.string("Export")
+        savePanel.nameFieldStringValue = L10n.string("Mist %@ %@", downloadType.localizedDescription, date)
         savePanel.canCreateDirectories = true
         savePanel.canSelectHiddenExtension = true
         savePanel.isExtensionHidden = false

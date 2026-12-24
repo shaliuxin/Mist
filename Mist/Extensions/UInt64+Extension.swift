@@ -20,7 +20,7 @@ extension UInt64 {
     /// - Returns: A pretty formatted bytes string.
     func bytesString() -> String {
         if self < .kilobyte {
-            "\(self) bytes"
+            L10n.string("%@ bytes", self)
         } else if self < .megabyte {
             String(format: "%5.2f KB", Double(self) / Double(.kilobyte))
         } else if self < .gigabyte {

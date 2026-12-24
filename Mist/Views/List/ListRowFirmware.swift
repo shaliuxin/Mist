@@ -30,10 +30,10 @@ struct ListRowFirmware: View {
     private let padding: CGFloat = 3
     private var compatibilityMessage: String {
         guard let architecture: Architecture = Hardware.architecture else {
-            return "Invalid architecture!"
+            return L10n.string("Invalid architecture!")
         }
 
-        return "This macOS Firmware download cannot be used to restore macOS on this \(architecture.description) Mac.\n\nAre you sure you want to continue?"
+        return L10n.string("This macOS Firmware download cannot be used to restore macOS on this %@ Mac.\n\nAre you sure you want to continue?", architecture.description)
     }
 
     private var errorMessage: String {
@@ -62,14 +62,14 @@ struct ListRowFirmware: View {
                     Image(systemName: "arrow.down.circle")
                         .padding(.vertical, 1.5)
                 }
-                .help("Download macOS Firmware")
+                .help(L10n.string("Download macOS Firmware"))
                 .buttonStyle(.mistAction)
                 Button {
                     copyToClipboard()
                 } label: {
                     Image(systemName: "list.bullet.clipboard")
                 }
-                .help("Copy macOS Firmware URL to Clipboard")
+                .help(L10n.string("Copy macOS Firmware URL to Clipboard"))
                 .buttonStyle(.mistAction)
             }
             .clipShape(Capsule())
@@ -78,23 +78,23 @@ struct ListRowFirmware: View {
             switch alertType {
             case .compatibility:
                 Alert(
-                    title: Text("macOS Firmware not compatible!"),
+                    title: Text(L10n.string("macOS Firmware not compatible!")),
                     message: Text(compatibilityMessage),
-                    primaryButton: .default(Text("Cancel")),
-                    secondaryButton: .default(Text("Continue")) { Task { validate() } }
+                    primaryButton: .default(Text(L10n.string("Cancel"))),
+                    secondaryButton: .default(Text(L10n.string("Continue"))) { Task { validate() } }
                 )
             case .helperTool:
                 Alert(
-                    title: Text("Privileged Helper Tool not installed!"),
-                    message: Text("The Mist Privileged Helper Tool is required to perform Administrator tasks when downloading macOS Firmwares."),
-                    primaryButton: .default(Text("Install...")) { Task { installPrivilegedHelperTool() } },
-                    secondaryButton: .default(Text("Cancel"))
+                    title: Text(L10n.string("Privileged Helper Tool not installed!")),
+                    message: Text(L10n.string("The Mist Privileged Helper Tool is required to perform Administrator tasks when downloading macOS Firmwares.")),
+                    primaryButton: .default(Text(L10n.string("Install..."))) { Task { installPrivilegedHelperTool() } },
+                    secondaryButton: .default(Text(L10n.string("Cancel")))
                 )
             case .error:
                 Alert(
-                    title: Text("An error has occured!"),
+                    title: Text(L10n.string("An error has occured!")),
                     message: Text(errorMessage),
-                    dismissButton: .default(Text("OK"))
+                    dismissButton: .default(Text(L10n.string("OK")))
                 )
             }
         }

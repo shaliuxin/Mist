@@ -26,10 +26,10 @@ enum AppIcon: String, CaseIterable, Identifiable {
     }
 
     var name: String {
-        "App Icon - \(rawValue)"
+        L10n.string("App Icon - %@", rawValue)
     }
 
     var previewName: String {
-        "App Icon Preview - \(rawValue)"
+        L10n.string("App Icon Preview - %@", rawValue)
     }
 }

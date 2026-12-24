@@ -18,8 +18,8 @@ struct CodesigningPickerView: View {
             Toggle(isOn: $enabled) {
                 Text(title)
             }
-            Picker("Picker", selection: $selection) {
-                Text("Select identity...")
+            Picker(L10n.string("Picker"), selection: $selection) {
+                Text(L10n.string("Select identity..."))
                     .tag("")
                 Divider()
                 if !identities.isEmpty {
@@ -31,7 +31,7 @@ struct CodesigningPickerView: View {
                         .tag(identity)
                     }
                 } else {
-                    Text("No codesigning identities found in keychain")
+                    Text(L10n.string("No codesigning identities found in keychain"))
                         .tag("-")
                 }
             }
@@ -44,7 +44,7 @@ struct CodesigningPickerView: View {
 
 struct CodesigningPickerView_Previews: PreviewProvider {
     static var previews: some View {
-        CodesigningPickerView(enabled: .constant(true), title: "Codesign Disk Image:", selection: .constant("Developer ID Application"), identities: ["Developer ID Application"])
-        CodesigningPickerView(enabled: .constant(true), title: "Codesign Package:", selection: .constant("Developer ID Installer"), identities: ["Developer ID Installer"])
+        CodesigningPickerView(enabled: .constant(true), title: L10n.string("Codesign Disk Image:"), selection: .constant("Developer ID Application"), identities: ["Developer ID Application"])
+        CodesigningPickerView(enabled: .constant(true), title: L10n.string("Codesign Package:"), selection: .constant("Developer ID Installer"), identities: ["Developer ID Installer"])
     }
 }

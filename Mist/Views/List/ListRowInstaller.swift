@@ -54,14 +54,14 @@ struct ListRowInstaller: View {
     private let padding: CGFloat = 3
     private var compatibilityMessage: String {
         guard let architecture: Architecture = Hardware.architecture else {
-            return "Invalid architecture!"
+            return L10n.string("Invalid architecture!")
         }
 
-        return "This macOS Installer download cannot be used to restore macOS on this \(architecture.description) Mac.\n\nAre you sure you want to continue?"
+        return L10n.string("This macOS Installer download cannot be used to restore macOS on this %@ Mac.\n\nAre you sure you want to continue?", architecture.description)
     }
 
     private var cacheDirectoryMessage: String {
-        "The cache directory has incorrect ownership and/or permissions, which will cause issues caching macOS Installers.\n\nRepair the cache directory ownership and/or permissions and try again."
+        L10n.string("The cache directory has incorrect ownership and/or permissions, which will cause issues caching macOS Installers.\n\nRepair the cache directory ownership and/or permissions and try again.")
     }
 
     private var errorMessage: String {
@@ -89,7 +89,7 @@ struct ListRowInstaller: View {
                 } label: {
                     Image(systemName: "arrow.down.circle")
                 }
-                .help("Download and export macOS Installer")
+                .help(L10n.string("Download and export macOS Installer"))
                 .buttonStyle(.mistAction)
                 if installer.mavericksOrNewer {
                     Button {
@@ -98,7 +98,7 @@ struct ListRowInstaller: View {
                         Image(systemName: "externaldrive")
                             .padding(.vertical, 1)
                     }
-                    .help("Create bootable macOS Installer")
+                    .help(L10n.string("Create bootable macOS Installer"))
                     .buttonStyle(.mistAction)
                 }
             }
@@ -313,37 +313,37 @@ struct ListRowInstaller: View {
         switch alertType {
         case .compatibility:
             Alert(
-                title: Text("macOS Installer not compatible!"),
+                title: Text(L10n.string("macOS Installer not compatible!")),
                 message: Text(compatibilityMessage),
-                primaryButton: .default(Text("Cancel")),
-                secondaryButton: .default(Text("Continue")) { Task { validate() } }
+                primaryButton: .default(Text(L10n.string("Cancel"))),
+                secondaryButton: .default(Text(L10n.string("Continue"))) { Task { validate() } }
             )
         case .helperTool:
             Alert(
-                title: Text("Privileged Helper Tool not installed!"),
-                message: Text("The Mist Privileged Helper Tool is required to perform Administrator tasks when creating macOS Installers."),
-                primaryButton: .default(Text("Install...")) { Task { installPrivilegedHelperTool() } },
-                secondaryButton: .default(Text("Cancel"))
+                title: Text(L10n.string("Privileged Helper Tool not installed!")),
+                message: Text(L10n.string("The Mist Privileged Helper Tool is required to perform Administrator tasks when creating macOS Installers.")),
+                primaryButton: .default(Text(L10n.string("Install..."))) { Task { installPrivilegedHelperTool() } },
+                secondaryButton: .default(Text(L10n.string("Cancel")))
             )
         case .fullDiskAccess:
             Alert(
-                title: Text("Full Disk Access required!"),
-                message: Text("Mist requires Full Disk Access to perform Administrator tasks when creating macOS Installers."),
-                primaryButton: .default(Text("Allow...")) { openFullDiskAccessPreferences() },
-                secondaryButton: .default(Text("Cancel"))
+                title: Text(L10n.string("Full Disk Access required!")),
+                message: Text(L10n.string("Mist requires Full Disk Access to perform Administrator tasks when creating macOS Installers.")),
+                primaryButton: .default(Text(L10n.string("Allow..."))) { openFullDiskAccessPreferences() },
+                secondaryButton: .default(Text(L10n.string("Cancel")))
             )
         case .cacheDirectory:
             Alert(
-                title: Text("Cache directory settings incorrect!"),
+                title: Text(L10n.string("Cache directory settings incorrect!")),
                 message: Text(cacheDirectoryMessage),
-                primaryButton: .default(Text("Repair...")) { _ = Task { try await repairCacheDirectoryOwnershipAndPermissions() } },
-                secondaryButton: .default(Text("Cancel"))
+                primaryButton: .default(Text(L10n.string("Repair..."))) { _ = Task { try await repairCacheDirectoryOwnershipAndPermissions() } },
+                secondaryButton: .default(Text(L10n.string("Cancel")))
             )
         case .error:
             Alert(
-                title: Text("An error has occured!"),
+                title: Text(L10n.string("An error has occured!")),
                 message: Text(errorMessage),
-                dismissButton: .default(Text("OK"))
+                dismissButton: .default(Text(L10n.string("OK")))
             )
         }
     }

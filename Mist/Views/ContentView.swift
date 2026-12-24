@@ -80,7 +80,7 @@ struct ContentView: View {
             HeaderView(downloadType: $downloadType)
             Divider()
             if downloadType == .firmware && filteredFirmwares.isEmpty || downloadType == .installer && filteredInstallers.isEmpty {
-                EmptyCollectionView("No macOS \(downloadType.description)s found!\n\nಥ_ಥ")
+                EmptyCollectionView(L10n.string("No %@ found!\n\nಥ_ಥ", downloadType.localizedPluralDescription))
             } else {
                 ZStack {
                     List {
@@ -102,7 +102,7 @@ struct ContentView: View {
                         }
                     }
                     if copiedToClipboard {
-                        FloatingAlert(image: "list.bullet.clipboard.fill", message: "Copied to Clipboard")
+                        FloatingAlert(image: "list.bullet.clipboard.fill", message: L10n.string("Copied to Clipboard"))
                     }
                 }
             }
@@ -114,17 +114,17 @@ struct ContentView: View {
             Button {
                 refresh()
             } label: {
-                Label("Refresh", systemImage: "arrow.clockwise")
+                Label(L10n.string("Refresh"), systemImage: "arrow.clockwise")
                     .foregroundColor(.accentColor)
             }
-            .help("Refresh")
+            .help(L10n.string("Refresh"))
             Button {
                 showLog()
             } label: {
-                Label("Show Log", systemImage: "text.and.command.macwindow")
+                Label(L10n.string("Show Log"), systemImage: "text.and.command.macwindow")
                     .foregroundColor(.accentColor)
             }
-            .help("Show Mist Log")
+            .help(L10n.string("Show Mist Log"))
         }
         .searchable(text: $searchString)
         .sheet(isPresented: $refreshing) {

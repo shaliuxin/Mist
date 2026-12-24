@@ -18,17 +18,17 @@ enum LogLevel: String, Identifiable, CaseIterable {
     }
 
     var description: String {
-        rawValue.capitalized
+        L10n.string(rawValue.capitalized)
     }
 
     var detailLevelDescription: String {
         switch self {
         case .info:
-            "Show all logs"
+            L10n.string("Show all logs")
         case .warning:
-            "Show errors and warnings"
+            L10n.string("Show errors and warnings")
         case .error:
-            "Show errors only"
+            L10n.string("Show errors only")
         }
     }
 

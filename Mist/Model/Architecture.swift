@@ -18,9 +18,9 @@ enum Architecture: String {
     var description: String {
         switch self {
         case .appleSilicon:
-            "Apple Silicon"
+            L10n.string("Apple Silicon")
         case .intel:
-            "Intel-based"
+            L10n.string("Intel-based")
         }
     }
 }

@@ -26,18 +26,18 @@ struct RefreshView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("Refreshing")
+            Text(L10n.string("Refreshing"))
                 .font(.title2)
                 .padding(.vertical)
             Divider()
             Spacer()
             VStack {
-                RefreshRowView(image: "memorychip", title: "Firmwares...", state: $firmwaresState)
+                RefreshRowView(image: "memorychip", title: L10n.string("Firmwares..."), state: $firmwaresState)
                 if firmwaresState == .warning {
-                    Text("The Firmwares API is being updated, please try again shortly.")
+                    Text(L10n.string("The Firmwares API is being updated, please try again shortly."))
                         .font(.caption)
                 }
-                RefreshRowView(image: "desktopcomputer.and.arrow.down", title: "Installers...", state: $installersState)
+                RefreshRowView(image: "desktopcomputer.and.arrow.down", title: L10n.string("Installers..."), state: $installersState)
             }
             .padding(.horizontal)
             Spacer()

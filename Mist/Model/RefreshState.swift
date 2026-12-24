@@ -18,6 +18,21 @@ enum RefreshState: String, CaseIterable, Identifiable {
         rawValue
     }
 
+    var localizedDescription: String {
+        switch self {
+        case .pending:
+            L10n.string("Pending")
+        case .inProgress:
+            L10n.string("In Progress")
+        case .complete:
+            L10n.string("Complete")
+        case .warning:
+            L10n.string("Warning")
+        case .error:
+            L10n.string("Error")
+        }
+    }
+
     var systemName: String {
         switch self {
         case .pending:

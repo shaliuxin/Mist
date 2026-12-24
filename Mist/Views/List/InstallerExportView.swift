@@ -21,7 +21,7 @@ struct InstallerExportView: View {
 
     var body: some View {
         VStack {
-            Text("Select Export Types:")
+            Text(L10n.string("Select Export Types:"))
                 .padding(.bottom)
             HStack {
                 Spacer()

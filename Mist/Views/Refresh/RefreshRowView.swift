@@ -38,8 +38,8 @@ struct RefreshRowView: View {
 struct RefreshRowView_Previews: PreviewProvider {
     static var previews: some View {
         ForEach(RefreshState.allCases) { state in
-            RefreshRowView(image: "memorychip", title: "Firmwares...", state: .constant(state))
-            RefreshRowView(image: "desktopcomputer.and.arrow.down", title: "Installers...", state: .constant(state))
+            RefreshRowView(image: "memorychip", title: L10n.string("Firmwares..."), state: .constant(state))
+            RefreshRowView(image: "desktopcomputer.and.arrow.down", title: L10n.string("Installers..."), state: .constant(state))
         }
     }
 }

@@ -14,12 +14,12 @@ struct InstallerVolumeSelectionPickerView: View {
 
     var body: some View {
         HStack {
-            Picker("Selected Volume", selection: $selectedVolume) {
+            Picker(L10n.string("Selected Volume"), selection: $selectedVolume) {
                 if volumes.isEmpty {
-                    Text(InstallerVolume.invalid.name)
+                    Text(InstallerVolume.invalid.localizedName)
                         .tag(InstallerVolume.invalid)
                 } else {
-                    Text(InstallerVolume.placeholder.name)
+                    Text(InstallerVolume.placeholder.localizedName)
                         .tag(InstallerVolume.placeholder)
                     Divider()
                     ForEach(volumes) { volume in
@@ -36,7 +36,7 @@ struct InstallerVolumeSelectionPickerView: View {
                 Image(systemName: "arrow.clockwise")
                     .foregroundColor(.accentColor)
             }
-            .help("Refresh")
+            .help(L10n.string("Refresh"))
         }
         .padding(.vertical)
     }

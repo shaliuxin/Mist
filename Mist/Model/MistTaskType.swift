@@ -17,4 +17,8 @@ enum MistTaskType: String {
     case mount = "Mount"
     case unmount = "Unmount"
     case convert = "Convert"
+
+    var description: String {
+        L10n.string(rawValue)
+    }
 }

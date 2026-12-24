@@ -13,6 +13,19 @@ enum MistTaskState: String {
     case complete = "Complete"
     case error = "Error"
 
+    var description: String {
+        switch self {
+        case .pending:
+            L10n.string("Pending")
+        case .inProgress:
+            L10n.string("In Progress")
+        case .complete:
+            L10n.string("Complete")
+        case .error:
+            L10n.string("Error")
+        }
+    }
+
     var imageName: String {
         switch self {
         case .pending:

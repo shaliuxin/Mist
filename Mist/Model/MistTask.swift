@@ -16,40 +16,19 @@ struct MistTask: Identifiable {
     let operation: @Sendable () async throws -> Void
 
     var currentDescription: String {
-        var prefix: String = type.rawValue
-        var suffix: String = description
+        let verb: String = type.description
+        let target: String = L10n.string(description)
 
         switch state {
         case .pending:
-            break
+            return L10n.string("Pending: %@ %@", verb, target)
         case .inProgress:
-            switch type {
-            case .configure, .move, .create, .remove:
-                prefix = "\(prefix.dropLast(1))ing"
-            default:
-                prefix = "\(prefix)ing"
-            }
-            suffix = "\(suffix)..."
+            return L10n.string("In Progress: %@ %@...", verb, target)
         case .complete:
-            switch type {
-            case .configure, .move, .create, .remove:
-                prefix = "\(prefix)d"
-            case .download, .codesign, .mount, .unmount, .convert:
-                prefix = "\(prefix)ed"
-            case .verify, .copy:
-                prefix = "\(prefix.dropLast(1))ied"
-            }
+            return L10n.string("Complete: %@ %@", verb, target)
         case .error:
-            switch type {
-            case .configure, .move, .create, .remove:
-                prefix = "Error \(prefix.dropLast(1).lowercased())ing"
-            default:
-                prefix = "Error \(prefix.lowercased())ing"
-            }
-            suffix = "\(suffix)..."
+            return L10n.string("Error: %@ %@...", verb, target)
         }
-
-        return "\(prefix) \(suffix)"
     }
 }
 

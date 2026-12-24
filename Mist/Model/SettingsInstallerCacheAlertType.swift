@@ -8,4 +8,8 @@
 enum SettingsInstallerCacheAlertType: String {
     case confirmation = "Confirmation"
     case error = "Error"
+
+    var localizedDescription: String {
+        L10n.string(rawValue)
+    }
 }

@@ -47,6 +47,6 @@ struct TextFieldStepperView: View {
 
 struct TextFieldStepperView_Previews: PreviewProvider {
     static var previews: some View {
-        TextFieldStepperView(title: "Title", value: .constant(3), minimum: 1, maximum: 10, default: 5)
+        TextFieldStepperView(title: L10n.string("Title"), value: .constant(3), minimum: 1, maximum: 10, default: 5)
     }
 }

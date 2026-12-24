@@ -16,14 +16,14 @@ struct SettingsGeneralNotificationsView: View {
         VStack(alignment: .leading) {
             HStack {
                 Toggle(isOn: $enableNotifications) {
-                    Text("Enable Notifications")
+                    Text(L10n.string("Enable Notifications"))
                 }
                 Spacer()
-                Button("Notifications...") {
+                Button(L10n.string("Notifications...")) {
                     openNotifications()
                 }
             }
-            FooterText("Receive a notification in Notification Centre when a macOS Firmware or Installer successfully downloads or fails.")
+            FooterText(L10n.string("Receive a notification in Notification Centre when a macOS Firmware or Installer successfully downloads or fails."))
         }
         .onAppear {
             validateNotifications()
@@ -35,10 +35,10 @@ struct SettingsGeneralNotificationsView: View {
         }
         .alert(isPresented: $showAlert) {
             Alert(
-                title: Text("There was an error enabling notifications!"),
-                message: Text("Visit Notification Centre settings to manually allow Notifications."),
-                primaryButton: .default(Text("OK")),
-                secondaryButton: .default(Text("Notifications...")) { openNotifications() }
+                title: Text(L10n.string("There was an error enabling notifications!")),
+                message: Text(L10n.string("Visit Notification Centre settings to manually allow Notifications.")),
+                primaryButton: .default(Text(L10n.string("OK"))),
+                secondaryButton: .default(Text(L10n.string("Notifications..."))) { openNotifications() }
             )
         }
     }

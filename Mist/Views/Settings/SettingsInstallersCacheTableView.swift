@@ -21,17 +21,17 @@ struct SettingsInstallersCacheTableView: View {
                 ScaledImage(name: "Application - \(installer.version.isEmpty ? "macOS" : installer.imageName)", length: length)
             }
             .width(length)
-            TableColumn("Release") { installer in
+            TableColumn(L10n.string("Release")) { installer in
                 Text(installer.version.isEmpty ? installer.id : installer.name)
             }
             .width(width)
-            TableColumn("Version") { installer in
-                Text(installer.version.isEmpty ? "Unknown" : installer.version)
+            TableColumn(L10n.string("Version")) { installer in
+                Text(installer.version.isEmpty ? L10n.string("Unknown") : installer.version)
             }
-            TableColumn("Build") { installer in
-                Text(installer.build.isEmpty ? "Unknown" : installer.build)
+            TableColumn(L10n.string("Build")) { installer in
+                Text(installer.build.isEmpty ? L10n.string("Unknown") : installer.build)
             }
-            TableColumn("Size") { installer in
+            TableColumn(L10n.string("Size")) { installer in
                 Text(installer.size.bytesString())
             }
         }

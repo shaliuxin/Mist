@@ -12,6 +12,6 @@ enum CatalogSeedType: String {
     case `public` = "Public"
 
     var description: String {
-        rawValue
+        L10n.string(rawValue)
     }
 }

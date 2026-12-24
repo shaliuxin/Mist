@@ -15,4 +15,15 @@ struct InstallerVolume: Identifiable, Hashable {
     var name: String
     var path: String
     var capacity: UInt64
+
+    var localizedName: String {
+        switch id {
+        case "placeholder":
+            L10n.string("No volume selected")
+        case "invalid":
+            L10n.string("No available volumes found")
+        default:
+            name
+        }
+    }
 }

@@ -30,21 +30,21 @@ enum MistError: Error, Equatable {
         case let .generalError(string):
             return string
         case let .chunklistValidationError(string):
-            return "Chunklist validation failed: \(string)"
+            return L10n.string("Chunklist validation failed: %@", string)
         case let .fileSizeAttributesError(url):
-            return "Unble to retrieve file size from file '\(url.path)'"
+            return L10n.string("Unble to retrieve file size from file '%@'", url.path)
         case .invalidData:
-            return "Invalid data"
+            return L10n.string("Invalid data")
         case .invalidDestinationURL:
-            return "Invalid destination URL"
+            return L10n.string("Invalid destination URL")
         case .invalidDownloadResumeData:
-            return "Invalid download resume data"
+            return L10n.string("Invalid download resume data")
         case let .invalidFileSize(invalid, valid):
-            return "Invalid File Size: '\(invalid)', should be: '\(valid)'"
+            return L10n.string("Invalid File Size: '%@', should be: '%@'", invalid, valid)
         case let .invalidShasum(invalid, valid):
-            return "Invalid Shasum: '\(invalid)', should be: '\(valid)'"
+            return L10n.string("Invalid Shasum: '%@', should be: '%@'", invalid, valid)
         case let .invalidTerminationStatus(status, output, error):
-            var string: String = "Invalid Termination Status: \(status)"
+            var string: String = L10n.string("Invalid Termination Status: %@", status)
 
             if
                 let output: String = output,
@@ -60,19 +60,19 @@ enum MistError: Error, Equatable {
 
             return string
         case let .invalidURL(url):
-            return "Invalid URL: '\(url)'"
+            return L10n.string("Invalid URL: '%@'", url)
         case .maximumRetriesReached:
-            return "Maximum number of retries reached"
+            return L10n.string("Maximum number of retries reached")
         case .missingDevicesKey:
-            return "Missing 'devices' key"
+            return L10n.string("Missing 'devices' key")
         case .missingFileAttributes:
-            return "Missing file attributes"
+            return L10n.string("Missing file attributes")
         case .outputStreamBufferError:
-            return "Output Stream Buffer Error"
+            return L10n.string("Output Stream Buffer Error")
         case .outputStreamWriteError:
-            return "Output Stream Write Error"
+            return L10n.string("Output Stream Write Error")
         case .userCancelled:
-            return "User cancelled"
+            return L10n.string("User cancelled")
         }
     }
 }

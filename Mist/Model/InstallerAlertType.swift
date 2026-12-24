@@ -11,4 +11,8 @@ enum InstallerAlertType: String {
     case fullDiskAccess = "Full Disk Access"
     case cacheDirectory = "Cache Directory"
     case error = "Error"
+
+    var localizedDescription: String {
+        L10n.string(rawValue)
+    }
 }

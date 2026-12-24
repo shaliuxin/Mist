@@ -21,18 +21,19 @@ struct SettingsInstallersCacheView: View {
             return ""
         }
 
-        return "Removing '\(installer.version.isEmpty ? installer.id : "\(installer.name) \(installer.version) (\(installer.build))")' will free up \(installer.size.bytesString())."
+        let name: String = installer.version.isEmpty ? installer.id : "\(installer.name) \(installer.version) (\(installer.build))"
+        return L10n.string("Removing '%@' will free up %@.", name, installer.size.bytesString())
     }
 
     var body: some View {
         VStack(alignment: .leading) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading) {
-                    Toggle(isOn: $cacheDownloads) { Text("Cache downloads") }
-                    FooterText("Speed up future operations by caching a local copy of macOS Installer files.")
+                    Toggle(isOn: $cacheDownloads) { Text(L10n.string("Cache downloads")) }
+                    FooterText(L10n.string("Speed up future operations by caching a local copy of macOS Installer files."))
                 }
                 Spacer()
-                Button("Select...") { selectCacheDirectory() }
+                Button(L10n.string("Select...")) { selectCacheDirectory() }
                     .disabled(!cacheDownloads)
             }
             PathControl(path: $cacheDirectory)
@@ -41,13 +42,13 @@ struct SettingsInstallersCacheView: View {
             SettingsInstallersCacheTableView(installers: installers, selectedInstallerId: $selectedInstallerId, cacheDownloads: cacheDownloads)
                 .padding(.bottom, padding)
             HStack(alignment: .firstTextBaseline) {
-                FooterText("Cache directory currently contains \(cacheSize.bytesString()) of data.")
+                FooterText(L10n.string("Cache directory currently contains %@ of data.", cacheSize.bytesString()))
                 Spacer()
-                Button("Show in Finder") {
+                Button(L10n.string("Show in Finder")) {
                     showInFinder()
                 }
                 .disabled(!cacheDownloads || selectedInstallerId == nil)
-                Button("Remove...") {
+                Button(L10n.string("Remove...")) {
                     alertType = .confirmation
                     showAlert = true
                 }
@@ -64,10 +65,10 @@ struct SettingsInstallersCacheView: View {
             switch alertType {
             case .confirmation:
                 Alert(
-                    title: Text("Remove Cached Installer?"),
+                    title: Text(L10n.string("Remove Cached Installer?")),
                     message: Text(removalMessage),
                     primaryButton: .cancel(),
-                    secondaryButton: .destructive(Text("Remove")) {
+                    secondaryButton: .destructive(Text(L10n.string("Remove"))) {
                         Task {
                             await emptyCache(for: selectedInstallerId)
                             retrieveCache()
@@ -76,10 +77,10 @@ struct SettingsInstallersCacheView: View {
                 )
             case .error:
                 Alert(
-                    title: Text("An error has occured!"),
-                    message: Text("There was an error removing the cached Installer directory. Show in Finder to remove manually."),
-                    primaryButton: .default(Text("OK")) {},
-                    secondaryButton: .default(Text("Show in Finder")) { showInFinder() }
+                    title: Text(L10n.string("An error has occured!")),
+                    message: Text(L10n.string("There was an error removing the cached Installer directory. Show in Finder to remove manually.")),
+                    primaryButton: .default(Text(L10n.string("OK"))) {},
+                    secondaryButton: .default(Text(L10n.string("Show in Finder"))) { showInFinder() }
                 )
             }
         }

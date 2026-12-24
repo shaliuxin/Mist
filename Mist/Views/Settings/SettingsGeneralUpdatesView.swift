@@ -17,27 +17,27 @@ struct SettingsGeneralUpdatesView: View {
         VStack(alignment: .leading) {
             HStack {
                 Toggle(isOn: $enable) {
-                    Text("Automatically check app updates:")
+                    Text(L10n.string("Automatically check app updates:"))
                 }
-                Picker("Scheduled Check Interval", selection: $interval) {
-                    Text("Once a day")
+                Picker(L10n.string("Scheduled Check Interval"), selection: $interval) {
+                    Text(L10n.string("Once a day"))
                         .tag(86_400)
-                    Text("Once a week")
+                    Text(L10n.string("Once a week"))
                         .tag(86_400 * 7)
-                    Text("Once a fortnight")
+                    Text(L10n.string("Once a fortnight"))
                         .tag(86_400 * 14)
-                    Text("Once a month")
+                    Text(L10n.string("Once a month"))
                         .tag(86_400 * 30)
                 }
                 .labelsHidden()
                 .disabled(!enable)
                 .frame(width: width)
                 Spacer()
-                Button("Check now...") {
+                Button(L10n.string("Check now...")) {
                     checkForUpdates()
                 }
             }
-            FooterText("You will be notified and given the option to proceed when an update is available.")
+            FooterText(L10n.string("You will be notified and given the option to proceed when an update is available."))
         }
     }
 

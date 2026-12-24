@@ -11,4 +11,8 @@ enum InstallerSheetType: String {
     case download = "Download"
     case volumeSelection = "Volume Selection"
     case createBootableInstaller = "Create Bootable Installer"
+
+    var localizedDescription: String {
+        L10n.string(rawValue)
+    }
 }

@@ -16,12 +16,14 @@ struct MistApp: App {
     private var appIcon: AppIcon = .default
     @StateObject var sparkleUpdater: SparkleUpdater = .init()
     @StateObject var logManager: LogManager = .shared
+    @StateObject var localization: LocalizationManager = .shared
     @State private var refreshing: Bool = false
     @State private var tasksInProgress: Bool = false
 
     var body: some Scene {
         WindowGroup {
             ContentView(refreshing: $refreshing, tasksInProgress: $tasksInProgress)
+                .id(localization.revision)
                 .onReceive(NotificationCenter.default.publisher(for: NSApplication.willUpdateNotification)) { _ in
                     hideZoomButton()
                 }
@@ -37,9 +39,11 @@ struct MistApp: App {
         }
         Settings {
             SettingsView(sparkleUpdater: sparkleUpdater)
+                .id(localization.revision)
         }
-        WindowGroup("Mist Log") {
+        WindowGroup(L10n.string("Mist Log")) {
             LogView(logEntries: logManager.logEntries)
+                .id(localization.revision)
                 .handlesExternalEvents(preferring: ["log"], allowing: ["*"])
         }
         .handlesExternalEvents(matching: ["log"])

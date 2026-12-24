@@ -11,4 +11,8 @@ enum FirmwareAlertType: String {
     case compatibility = "Compatiblity"
     case helperTool = "Helper Tool"
     case error = "Error"
+
+    var localizedDescription: String {
+        L10n.string(rawValue)
+    }
 }

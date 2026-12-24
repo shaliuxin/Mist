@@ -40,11 +40,11 @@ struct LogView: View {
     var body: some View {
         VStack(spacing: 0) {
             Table(filteredLogEntries, selection: $selectedLogEntries) {
-                TableColumn("Timestamp") { logEntry in
+                TableColumn(L10n.string("Timestamp")) { logEntry in
                     Text(logEntry.timestamp.ISO8601Format())
                 }
                 .width(timeColumnWidth)
-                TableColumn("Level") { logEntry in
+                TableColumn(L10n.string("Level")) { logEntry in
                     HStack {
                         Circle()
                             .fill(logEntry.level.color)
@@ -54,7 +54,7 @@ struct LogView: View {
                     }
                 }
                 .width(levelColumnWidth)
-                TableColumn("Message") { logEntry in
+                TableColumn(L10n.string("Message")) { logEntry in
                     Text(logEntry.message)
                         .help(logEntry.message)
                 }
@@ -63,7 +63,7 @@ struct LogView: View {
             Divider()
             HStack {
                 Spacer()
-                Button("Export Log...") {
+                Button(L10n.string("Export Log...")) {
                     export()
                 }
             }
@@ -71,13 +71,13 @@ struct LogView: View {
         }
         .frame(minWidth: width, minHeight: height)
         .toolbar {
-            Picker("Detail Level", selection: $detailLevel) {
+            Picker(L10n.string("Detail Level"), selection: $detailLevel) {
                 ForEach(LogLevel.allCases.reversed()) { logLevel in
                     Text(logLevel.detailLevelDescription)
                         .tag(logLevel)
                 }
             }
-            .help("Detail Level")
+            .help(L10n.string("Detail Level"))
         }
         .searchable(text: $searchString)
     }
@@ -89,7 +89,7 @@ struct LogView: View {
         let savePanel: NSSavePanel = .init()
         savePanel.title = "Export Mist Log"
         savePanel.prompt = "Export"
-        savePanel.nameFieldStringValue = "Mist Log \(date).log"
+        savePanel.nameFieldStringValue = L10n.string("Mist Log %@.log", date)
         savePanel.canCreateDirectories = true
         savePanel.canSelectHiddenExtension = true
         savePanel.isExtensionHidden = false

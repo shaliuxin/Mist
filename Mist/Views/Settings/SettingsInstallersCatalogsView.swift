@@ -10,21 +10,21 @@ import SwiftUI
 struct SettingsInstallersCatalogsView: View {
     @Binding var catalogs: [Catalog]
     // swiftlint:disable:next line_length
-    private let description: String = "Apple Software Update Catalogs are used to determine available macOS Installers.\n\n- **Standard:** The default catalog that ships with macOS\n- **Customer Seed:** The catalog available as part of the [AppleSeed Program](https://appleseed.apple.com/)\n- **Developer Seed:** The catalog available as part of the [Apple Developer Program](https://developer.apple.com/programs/)\n- **Public Seed:** The catalog available as part of the [Apple Beta Software Program](https://beta.apple.com/)\n\n**Note:** Catalogs from the Seed Programs may contain beta / unreleased versions of macOS. Ensure you are a member of these programs before proceeding."
+    private let description: String = L10n.string("Apple Software Update Catalogs are used to determine available macOS Installers.\n\n- **Standard:** The default catalog that ships with macOS\n- **Customer Seed:** The catalog available as part of the [AppleSeed Program](https://appleseed.apple.com/)\n- **Developer Seed:** The catalog available as part of the [Apple Developer Program](https://developer.apple.com/programs/)\n- **Public Seed:** The catalog available as part of the [Apple Beta Software Program](https://beta.apple.com/)\n\n**Note:** Catalogs from the Seed Programs may contain beta / unreleased versions of macOS. Ensure you are a member of these programs before proceeding.")
     private let height: CGFloat = 126
     private let width: CGFloat = 150
     private let length: CGFloat = 16
 
     var body: some View {
         VStack(alignment: .leading) {
-            Text("Software Update Catalogs:")
+            Text(L10n.string("Software Update Catalogs:"))
             FooterText(description)
             Table(catalogs) {
                 TableColumn("") { catalog in
                     ScaledImage(name: catalog.type.imageName, length: length)
                 }
                 .width(length)
-                TableColumn("Catalog Type") { catalog in
+                TableColumn(L10n.string("Catalog Type")) { catalog in
                     Text(catalog.type.description)
                 }
                 .width(width)

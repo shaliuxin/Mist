@@ -19,13 +19,13 @@ struct InstallerVolumeSelectionView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("Create a Bootable Installer for macOS")
+            Text(L10n.string("Create a Bootable Installer for macOS"))
                 .font(.title2)
                 .padding(.vertical)
             Divider()
             Spacer()
             VStack {
-                Text("Select a volume to create a bootable macOS Installer:")
+                Text(L10n.string("Select a volume to create a bootable macOS Installer:"))
                 InstallerVolumeSelectionPickerView(selectedVolume: $selectedVolume, volumes: volumes, refresh: refresh)
                 InstallerVolumeSelectionInformationView()
             }
@@ -34,17 +34,17 @@ struct InstallerVolumeSelectionView: View {
             Spacer()
             Divider()
             HStack {
-                Button("Open Disk Utility") {
+                Button(L10n.string("Open Disk Utility")) {
                     openDiskUtility()
                 }
                 Spacer()
-                Button("Select") {
+                Button(L10n.string("Select")) {
                     volume = selectedVolume
                     presentationMode.wrappedValue.dismiss()
                 }
                 .buttonStyle(.borderedProminent)
                 .disabled([InstallerVolume.placeholder, InstallerVolume.invalid].contains(selectedVolume))
-                Button("Cancel") {
+                Button(L10n.string("Cancel")) {
                     presentationMode.wrappedValue.dismiss()
                 }
             }

@@ -24,6 +24,6 @@ struct FooterText: View {
 
 struct FooterText_Previews: PreviewProvider {
     static var previews: some View {
-        FooterText("Example!")
+        FooterText(L10n.string("Example!"))
     }
 }

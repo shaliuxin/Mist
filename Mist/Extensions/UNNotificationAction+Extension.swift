@@ -11,6 +11,6 @@ extension UNNotificationAction {
     /// Mist Notification Action identifiers
     enum Identifier {
         /// Show Identifier
-        static let show: String = "Show"
+        static let show: String = L10n.string("Show")
     }
 }

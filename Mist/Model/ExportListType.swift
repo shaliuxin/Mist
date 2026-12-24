@@ -20,13 +20,13 @@ enum ExportListType: String, CaseIterable, Identifiable {
     var description: String {
         switch self {
         case .csv:
-            "CSV (Comma Separated Values)"
+            L10n.string("CSV (Comma Separated Values)")
         case .json:
-            "JSON (JavaScript Object Notation)"
+            L10n.string("JSON (JavaScript Object Notation)")
         case .plist:
-            "Plist (Apple Property List)"
+            L10n.string("Plist (Apple Property List)")
         case .yaml:
-            "YAML (YAML Ain't Markup Language)"
+            L10n.string("YAML (YAML Ain't Markup Language)")
         }
     }
 

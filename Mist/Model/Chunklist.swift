@@ -58,7 +58,7 @@ struct Chunklist {
         let data: Data = try Data(contentsOf: url)
 
         guard data.count == size else {
-            throw MistError.chunklistValidationError("Invalid file size: '\(data.count)', should be '\(size)'")
+            throw MistError.chunklistValidationError(L10n.string("Invalid file size: '%@', should be '%@'", data.count, size))
         }
 
         let array: [UInt8] = .init(data)
@@ -75,39 +75,39 @@ struct Chunklist {
         signature = Array(array[Int(signatureOffset)...])
 
         guard magicHeader == Chunklist.magicHeader else {
-            throw MistError.chunklistValidationError("Invalid magic header: '\(magicHeader.hexString())', should be '\(Chunklist.magicHeader.hexString())'")
+            throw MistError.chunklistValidationError(L10n.string("Invalid magic header: '%@', should be '%@'", magicHeader.hexString(), Chunklist.magicHeader.hexString()))
         }
 
         guard headerSize == Chunklist.headerSize else {
-            throw MistError.chunklistValidationError("Invalid header size: '\(headerSize.hexString())', should be '\(Chunklist.headerSize.hexString())'")
+            throw MistError.chunklistValidationError(L10n.string("Invalid header size: '%@', should be '%@'", headerSize.hexString(), Chunklist.headerSize.hexString()))
         }
 
         guard fileVersion == Chunklist.fileVersion else {
-            throw MistError.chunklistValidationError("Invalid file version: '\(fileVersion.hexString())', should be '\(Chunklist.fileVersion.hexString())'")
+            throw MistError.chunklistValidationError(L10n.string("Invalid file version: '%@', should be '%@'", fileVersion.hexString(), Chunklist.fileVersion.hexString()))
         }
 
         guard chunkMethod == Chunklist.chunkMethod else {
-            throw MistError.chunklistValidationError("Invalid chunk method: '\(chunkMethod.hexString())', should be '\(Chunklist.chunkMethod.hexString())'")
+            throw MistError.chunklistValidationError(L10n.string("Invalid chunk method: '%@', should be '%@'", chunkMethod.hexString(), Chunklist.chunkMethod.hexString()))
         }
 
         guard signatureMethod == Chunklist.signatureMethod else {
-            throw MistError.chunklistValidationError("Invalid signature method: '\(signatureMethod.hexString())', should be '\(Chunklist.signatureMethod.hexString())'")
+            throw MistError.chunklistValidationError(L10n.string("Invalid signature method: '%@', should be '%@'", signatureMethod.hexString(), Chunklist.signatureMethod.hexString()))
         }
 
         guard padding == Chunklist.padding else {
-            throw MistError.chunklistValidationError("Invalid padding: '\(padding.hexString())', should be '\(Chunklist.padding.hexString())'")
+            throw MistError.chunklistValidationError(L10n.string("Invalid padding: '%@', should be '%@'", padding.hexString(), Chunklist.padding.hexString()))
         }
 
         guard chunksOffset == Chunklist.chunksOffset else {
-            throw MistError.chunklistValidationError("Invalid chunks offset: '\(chunksOffset.hexString())', should be '\(Chunklist.chunksOffset.hexString())'")
+            throw MistError.chunklistValidationError(L10n.string("Invalid chunks offset: '%@', should be '%@'", chunksOffset.hexString(), Chunklist.chunksOffset.hexString()))
         }
 
         guard chunks.count == totalChunks else {
-            throw MistError.chunklistValidationError("Incorrect number of chunks: '\(chunks.count)', should be '\(totalChunks)'")
+            throw MistError.chunklistValidationError(L10n.string("Incorrect number of chunks: '%@', should be '%@'", chunks.count, totalChunks))
         }
 
         guard signatureOffset == chunksOffset + totalChunks * 36 else {
-            throw MistError.chunklistValidationError("Invalid signature offset: '\(signatureOffset.hexString())', should be '\((chunksOffset + totalChunks * 36).hexString())'")
+            throw MistError.chunklistValidationError(L10n.string("Invalid signature offset: '%@', should be '%@'", signatureOffset.hexString(), (chunksOffset + totalChunks * 36).hexString()))
         }
     }
 

@@ -17,14 +17,14 @@ struct InstallerVolumeSelectionInformationView: View {
                     .symbolRenderingMode(.palette)
                     .foregroundStyle(Color.white, Color.blue)
                     .font(.title)
-                Text("Only volumes formatted as **Mac OS Extended (Journaled)** are available for selection. Use **Disk Utility** to format volumes as required.")
+                Text(L10n.string("Only volumes formatted as **Mac OS Extended (Journaled)** are available for selection. Use **Disk Utility** to format volumes as required."))
             }
             HStack(alignment: .top) {
                 Image(systemName: "exclamationmark.triangle.fill")
                     .symbolRenderingMode(.palette)
                     .foregroundStyle(Color.black, Color.yellow)
                     .font(.title)
-                Text("The selected volume will be **erased automatically**. Ensure you have backed up any necessary data before proceeding.")
+                Text(L10n.string("The selected volume will be **erased automatically**. Ensure you have backed up any necessary data before proceeding."))
             }
         }
     }

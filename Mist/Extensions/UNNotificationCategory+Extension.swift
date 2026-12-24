@@ -11,8 +11,8 @@ extension UNNotificationCategory {
     /// Mist Notification identifiers
     enum Identifier {
         /// Success Identifier
-        static let success: String = "Success"
+        static let success: String = L10n.string("Success")
         /// Failure Identifier
-        static let failure: String = "Failure"
+        static let failure: String = L10n.string("Failure")
     }
 }

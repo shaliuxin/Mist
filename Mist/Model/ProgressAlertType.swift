@@ -8,4 +8,8 @@
 enum ProgressAlertType: String {
     case cancel = "Cancel"
     case error = "Error"
+
+    var localizedDescription: String {
+        L10n.string(rawValue)
+    }
 }

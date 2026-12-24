@@ -28,10 +28,10 @@ struct SettingsAboutView: View {
                 VStack(alignment: .leading) {
                     Text("Mist")
                         .font(.largeTitle)
-                    Text("The macOS Installer Super Tool")
+                    Text(L10n.string("The macOS Installer Super Tool"))
                         .font(.title3)
                     HStack(spacing: spacing) {
-                        Text("Version: \(version)")
+                        Text(L10n.string("Version: %@", version))
                         Text("(\(build))")
                             .foregroundColor(.secondary)
                     }
@@ -40,9 +40,9 @@ struct SettingsAboutView: View {
             }
             PaddedDivider()
             HStack {
-                Text("Made with 🩸,💧, and whole lot of 😭 by [Ninxsoft](https://github.com/ninxsoft)")
+                Text(L10n.string("Made with 🩸,💧, and whole lot of 😭 by [Ninxsoft](https://github.com/ninxsoft)"))
                 Spacer()
-                Button("Visit Homepage") {
+                Button(L10n.string("Visit Homepage")) {
                     visitHomepage()
                 }
             }

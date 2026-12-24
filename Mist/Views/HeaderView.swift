@@ -11,9 +11,9 @@ struct HeaderView: View {
     @Binding var downloadType: DownloadType
 
     var body: some View {
-        Picker("Download Type", selection: $downloadType) {
+        Picker(L10n.string("Download Type"), selection: $downloadType) {
             ForEach(DownloadType.allCases) { downloadType in
-                Text("\(downloadType.description)s")
+                Text(downloadType.localizedPluralDescription)
                     .tag(downloadType)
             }
         }

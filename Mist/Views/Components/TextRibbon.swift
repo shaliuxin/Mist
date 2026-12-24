@@ -25,6 +25,6 @@ struct TextRibbon: View {
 
 struct TextRibbon_Previews: PreviewProvider {
     static var previews: some View {
-        TextRibbon(title: "BETA", length: 48)
+        TextRibbon(title: L10n.string("BETA"), length: 48)
     }
 }

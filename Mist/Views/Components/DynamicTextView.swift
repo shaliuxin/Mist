@@ -31,7 +31,7 @@ struct DynamicTextView: View {
 
 struct DynamicTextView_Previews: PreviewProvider {
     static var previews: some View {
-        DynamicTextView(title: "Title", text: .constant("Text"), placeholder: "Placeholder") { text in
+        DynamicTextView(title: L10n.string("Title"), text: .constant("Text"), placeholder: L10n.string("Placeholder")) { text in
             text
         }
     }

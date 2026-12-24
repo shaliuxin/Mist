@@ -86,7 +86,7 @@ struct ActivityView: View {
             }
             Divider()
             HStack {
-                Toggle("Show in Finder upon completion", isOn: $showInFinder)
+                Toggle(L10n.string("Show in Finder upon completion"), isOn: $showInFinder)
                 Spacer()
                 Button(buttonText) {
                     stop()
@@ -113,17 +113,17 @@ struct ActivityView: View {
             switch alertType {
             case .cancel:
                 Alert(
-                    title: Text("Are you sure you want to cancel?"),
-                    message: Text("This process cannot be resumed once it has been cancelled."),
-                    primaryButton: .default(Text("Resume")),
+                    title: Text(L10n.string("Are you sure you want to cancel?")),
+                    message: Text(L10n.string("This process cannot be resumed once it has been cancelled.")),
+                    primaryButton: .default(Text(L10n.string("Resume"))),
                     // swiftlint:disable:next trailing_closure
-                    secondaryButton: .destructive(Text("Cancel"), action: { cancel() })
+                    secondaryButton: .destructive(Text(L10n.string("Cancel")), action: { cancel() })
                 )
             case .error:
                 Alert(
-                    title: Text("An error has occurred!"),
+                    title: Text(L10n.string("An error has occurred!")),
                     message: Text(error?.description ?? ""),
-                    dismissButton: .default(Text("OK"))
+                    dismissButton: .default(Text(L10n.string("OK")))
                 )
             }
         }
@@ -151,7 +151,7 @@ struct ActivityView: View {
 
                     taskManager.taskGroups[taskGroupIndex].tasks[taskIndex].state = .error
                     error = failure as? MistError ?? MistError.generalError(failure.localizedDescription)
-                    LogManager.shared.log(.error, message: error?.description ?? "Fatal Error")
+                    LogManager.shared.log(.error, message: error?.description ?? L10n.string("Fatal Error"))
                     alertType = .error
                     showAlert = true
 
@@ -203,9 +203,9 @@ struct ActivityView: View {
 
     private func sendNotification(for type: DownloadType, name: String, version: String, build: String, success: Bool) {
         let title: String = if bootableInstaller {
-            "Bootable Installer \(success ? "created" : "failed")"
+            L10n.string(success ? "Bootable Installer created" : "Bootable Installer failed")
         } else {
-            "\(type.description) \(success ? "downloaded" : "failed")"
+            L10n.string(success ? "%@ downloaded" : "%@ failed", type.localizedDescription)
         }
 
         let body: String = "\(name) \(version) (\(build))"

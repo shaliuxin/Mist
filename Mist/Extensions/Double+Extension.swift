@@ -20,7 +20,7 @@ extension Double {
     /// - Returns: A pretty formatted bytes string.
     func bytesString() -> String {
         if self < .kilobyte {
-            "\(Int(self)) bytes"
+            L10n.string("%@ bytes", Int(self))
         } else if self < .megabyte {
             String(format: "%5.2f KB", self / .kilobyte)
         } else if self < .gigabyte {

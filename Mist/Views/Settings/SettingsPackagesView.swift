@@ -20,31 +20,31 @@ struct SettingsPackagesView: View {
     private let packageSignDefault: Bool = false
     private let packageSigningIdentityDefault: String = ""
     private let imageName: String = "Package"
-    private let title: String = "Packages"
-    private let description: String = "macOS Installer Packages are **PKG** files that can be used to install the macOS Installer Applications into your **Applications** directory."
+    private let title: String = L10n.string("Packages")
+    private let description: String = L10n.string("macOS Installer Packages are **PKG** files that can be used to install the macOS Installer Applications into your **Applications** directory.")
     // swiftlint:disable:next line_length
-    private let codesignDescription: String = "Optionally [codesign](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution) packages to help give users more confidence the contents are coming from a trusted source."
+    private let codesignDescription: String = L10n.string("Optionally [codesign](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution) packages to help give users more confidence the contents are coming from a trusted source.")
 
     var body: some View {
         VStack(alignment: .leading) {
             SettingsHeaderView(imageName: imageName, title: title, description: description)
             PaddedDivider()
             Group {
-                DynamicTextView(title: "Package filename:", text: $packageFilename, placeholder: .packageFilenameTemplate) { text in
+                DynamicTextView(title: L10n.string("Package filename:"), text: $packageFilename, placeholder: .packageFilenameTemplate) { text in
                     text.stringWithSubstitutions(name: Installer.example.name, version: Installer.example.version, build: Installer.example.build)
                 }
                 FooterText(Installer.filenameDescription)
             }
             PaddedDivider()
             Group {
-                DynamicTextView(title: "Package identifier:", text: $packageIdentifier, placeholder: .packageIdentifierTemplate) { text in
+                DynamicTextView(title: L10n.string("Package identifier:"), text: $packageIdentifier, placeholder: .packageIdentifierTemplate) { text in
                     text.stringWithSubstitutions(name: Installer.example.name, version: Installer.example.version, build: Installer.example.build).replacingOccurrences(of: " ", with: "-")
                 }
                 FooterText(Installer.packageDescription)
             }
             PaddedDivider()
             Group {
-                CodesigningPickerView(enabled: $packageSign, title: "Codesign Packages:", selection: $packageSigningIdentity, identities: codesigningIdentities)
+                CodesigningPickerView(enabled: $packageSign, title: L10n.string("Codesign Packages:"), selection: $packageSigningIdentity, identities: codesigningIdentities)
                 FooterText(codesignDescription)
             }
             PaddedDivider()

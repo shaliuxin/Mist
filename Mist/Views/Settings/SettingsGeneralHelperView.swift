@@ -23,15 +23,15 @@ struct SettingsGeneralHelperView: View {
         guard
             installed,
             let installed: HelperToolInfoPropertyList = installedInfoPropertyList else {
-            return "Not Installed"
+            return L10n.string("Not Installed")
         }
 
         let version: BundleVersion = installed.version
-        return "Installed (\(version.major).\(version.minor).\(version.patch))"
+        return L10n.string("Installed (%@)", "\(version.major).\(version.minor).\(version.patch)")
     }
 
     private var disabledHint: String {
-        "launchd has marked the Privileged Helper Tool as disabled. Run the following command in Terminal, then quit and relaunch Mist:\n\nsudo launchctl enable system/\(String.helperIdentifier)"
+        L10n.string("launchd has marked the Privileged Helper Tool as disabled. Run the following command in Terminal, then quit and relaunch Mist:\n\nsudo launchctl enable system/%@", String.helperIdentifier)
     }
 
     private var errorMessage: String {
@@ -43,13 +43,13 @@ struct SettingsGeneralHelperView: View {
             message = error?.localizedDescription ?? ""
         }
 
-        return disabled ? "\(message)\n\n\(disabledHint)" : message
+        return disabled ? L10n.string("%@\n\n%@", message, disabledHint) : message
     }
 
     var body: some View {
         VStack(alignment: .leading) {
             HStack {
-                Text("Privileged Helper Tool: \(status)")
+                Text(L10n.string("Privileged Helper Tool: %@", status))
                 ScaledSystemImage(systemName: installed ? "checkmark.seal.fill" : "xmark.seal.fill", length: length)
                     .foregroundColor(installed ? .green : .red)
                 Spacer()
@@ -59,12 +59,12 @@ struct SettingsGeneralHelperView: View {
                         .controlSize(.small)
                         .padding(.trailing)
                 }
-                Button("Install...") {
+                Button(L10n.string("Install...")) {
                     install()
                 }
                 .disabled(installed || processing)
             }
-            FooterText("The Mist Privileged Helper Tool is required to perform Administrator tasks when downloading macOS Firmwares and creating macOS Installers.")
+            FooterText(L10n.string("The Mist Privileged Helper Tool is required to perform Administrator tasks when downloading macOS Firmwares and creating macOS Installers."))
             if disabled {
                 Text(disabledHint)
                     .font(.caption)
@@ -77,9 +77,9 @@ struct SettingsGeneralHelperView: View {
         }
         .alert(isPresented: $showAlert) {
             Alert(
-                title: Text("An error has occured!"),
+                title: Text(L10n.string("An error has occured!")),
                 message: Text(errorMessage),
-                dismissButton: .default(Text("OK"))
+                dismissButton: .default(Text(L10n.string("OK")))
             )
         }
     }

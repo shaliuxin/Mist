@@ -13,7 +13,7 @@ struct ExportListView: View {
     var body: some View {
         HStack {
             Spacer()
-            Picker("Export Type:", selection: $exportListType) {
+            Picker(L10n.string("Export Type:"), selection: $exportListType) {
                 ForEach(ExportListType.allCases) { type in
                     Text(type.description)
                         .tag(type)

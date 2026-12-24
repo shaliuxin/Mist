@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A10000010000000000000004 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A10000010000000000000001 /* Localizable.strings */; };
+		A10000010000000000000006 /* LocalizationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000010000000000000005 /* LocalizationManager.swift */; };
 		390451AA2856E1D900E0B563 /* MistApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390451A92856E1D900E0B563 /* MistApp.swift */; };
 		390451AC2856E1D900E0B563 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390451AB2856E1D900E0B563 /* ContentView.swift */; };
 		390451AE2856E1DA00E0B563 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 390451AD2856E1DA00E0B563 /* Assets.xcassets */; };
@@ -177,6 +179,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		A10000010000000000000001 /* Localizable.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = Localizable.strings; path = Resources/Localization/Localizable.strings; sourceTree = "<group>"; };
+		A10000010000000000000002 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = Resources/Localization/en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A10000010000000000000003 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "Resources/Localization/zh-Hans.lproj/Localizable.strings"; sourceTree = "<group>"; };
+		A10000010000000000000005 /* LocalizationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationManager.swift; sourceTree = "<group>"; };
 		390451A62856E1D900E0B563 /* Mist.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Mist.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		390451A92856E1D900E0B563 /* MistApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MistApp.swift; sourceTree = "<group>"; };
 		390451AB2856E1D900E0B563 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -315,6 +321,18 @@
 		5795700C2A31B081004C7051 /* MistActionButtonStyle.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MistActionButtonStyle.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXVariantGroup section */
+		A10000010000000000000001 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A10000010000000000000002 /* en */,
+				A10000010000000000000003 /* zh-Hans */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
 /* Begin PBXFrameworksBuildPhase section */
 		390451A32856E1D900E0B563 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
@@ -375,6 +393,7 @@
 				390451AD2856E1DA00E0B563 /* Assets.xcassets */,
 				39CF55A628614F8A006FB5D2 /* Info.plist */,
 				399F36B72E82752400B61274 /* Mist.icon */,
+				A10000010000000000000001 /* Localizable.strings */,
 				390451A92856E1D900E0B563 /* MistApp.swift */,
 				3935F47728643B1F00760AB0 /* UserNotificationCenterDelegate.swift */,
 				390451BD2856E32A00E0B563 /* Extensions */,
@@ -409,7 +428,8 @@
 		};
 		390451C02856E3E900E0B563 /* Helpers */ = {
 			isa = PBXGroup;
-			children = (
+			children = (				A10000010000000000000005 /* LocalizationManager.swift */,
+
 				39CF56262861E10F006FB5D2 /* Codesigner.swift */,
 				39CF56192861C2D1006FB5D2 /* DirectoryCreator.swift */,
 				39CF56292861E1CB006FB5D2 /* DirectoryRemover.swift */,
@@ -696,6 +716,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				"zh-Hans",
 				Base,
 			);
 			mainGroup = 3904519D2856E1D800E0B563;
@@ -723,6 +744,7 @@
 			files = (
 				390451AE2856E1DA00E0B563 /* Assets.xcassets in Resources */,
 				399F36B82E82752400B61274 /* Mist.icon in Resources */,
+				A10000010000000000000004 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -818,7 +840,8 @@
 		390451A22856E1D900E0B563 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = (
+			files = (				A10000010000000000000006 /* LocalizationManager.swift in Sources */,
+
 				39FF05F02859848500A86670 /* SettingsView.swift in Sources */,
 				39CF562A2861E1CB006FB5D2 /* DirectoryRemover.swift in Sources */,
 				577267AE2A45734700434B2C /* SettingsInstallersCacheTableView.swift in Sources */,

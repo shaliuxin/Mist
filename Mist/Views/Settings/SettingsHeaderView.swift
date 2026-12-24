@@ -27,6 +27,6 @@ struct SettingsHeaderView: View {
 
 struct SettingsHeaderView_Previews: PreviewProvider {
     static var previews: some View {
-        SettingsHeaderView(imageName: "Firmware", title: "Title", description: "Description")
+        SettingsHeaderView(imageName: "Firmware", title: L10n.string("Title"), description: L10n.string("Description"))
     }
 }

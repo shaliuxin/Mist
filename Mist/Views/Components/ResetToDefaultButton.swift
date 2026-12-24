@@ -13,7 +13,7 @@ struct ResetToDefaultButton: View {
     var body: some View {
         HStack {
             Spacer()
-            Button("Reset to Default") {
+            Button(L10n.string("Reset to Default")) {
                 action()
             }
         }

@@ -32,6 +32,6 @@ struct ActivityRowView: View {
 
 struct ActivityRowView_Previews: PreviewProvider {
     static var previews: some View {
-        ActivityRowView(state: .inProgress, description: "Downloading...", degrees: 360)
+        ActivityRowView(state: .inProgress, description: L10n.string("Downloading..."), degrees: 360)
     }
 }

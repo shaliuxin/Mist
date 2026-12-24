@@ -23,7 +23,7 @@ struct ListRowDetail: View {
             ZStack {
                 ScaledImage(name: imageName, length: length)
                 if beta {
-                    TextRibbon(title: "BETA", length: length * 0.9)
+                    TextRibbon(title: L10n.string("BETA"), length: length * 0.9)
                         .textSelection(.disabled)
                 }
             }

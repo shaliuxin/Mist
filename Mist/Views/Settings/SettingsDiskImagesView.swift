@@ -18,21 +18,21 @@ struct SettingsDiskImagesView: View {
     private let diskImageSignDefault: Bool = false
     private let diskImageSigningIdentityDefault: String = ""
     private let imageName: String = "Disk Image"
-    private let title: String = "Disk Images"
-    private let description: String = "macOS Disk Images are **DMG** files that can be used to distribute macOS Installer Applications in an easily transportable format."
+    private let title: String = L10n.string("Disk Images")
+    private let description: String = L10n.string("macOS Disk Images are **DMG** files that can be used to distribute macOS Installer Applications in an easily transportable format.")
     // swiftlint:disable:next line_length
-    private let codesignDescription: String = "Optionally [codesign](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution) disk images to help give users more confidence the contents are coming from a trusted source."
+    private let codesignDescription: String = L10n.string("Optionally [codesign](https://developer.apple.com/documentation/security/notarizing_macos_software_before_distribution) disk images to help give users more confidence the contents are coming from a trusted source.")
 
     var body: some View {
         VStack(alignment: .leading) {
             SettingsHeaderView(imageName: imageName, title: title, description: description)
             PaddedDivider()
-            DynamicTextView(title: "Disk Image filename: ", text: $diskImageFilename, placeholder: .diskImageFilenameTemplate) { text in
+            DynamicTextView(title: L10n.string("Disk Image filename: "), text: $diskImageFilename, placeholder: .diskImageFilenameTemplate) { text in
                 text.stringWithSubstitutions(name: Installer.example.name, version: Installer.example.version, build: Installer.example.build)
             }
             FooterText(Installer.filenameDescription)
             PaddedDivider()
-            CodesigningPickerView(enabled: $diskImageSign, title: "Codesign Disk Image:", selection: $diskImageSigningIdentity, identities: codesigningIdentities)
+            CodesigningPickerView(enabled: $diskImageSign, title: L10n.string("Codesign Disk Image:"), selection: $diskImageSigningIdentity, identities: codesigningIdentities)
             FooterText(codesignDescription)
             PaddedDivider()
             ResetToDefaultButton {

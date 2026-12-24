@@ -13,7 +13,7 @@ struct SettingsGeneralAppIconView: View {
 
     var body: some View {
         VStack {
-            Picker("App Icon:", selection: $appIcon) {
+            Picker(L10n.string("App Icon:"), selection: $appIcon) {
                 ForEach(AppIcon.allCases.reversed().prefix(3)) { icon in
                     VStack {
                         ScaledImage(name: icon.previewName, length: length)
@@ -25,7 +25,7 @@ struct SettingsGeneralAppIconView: View {
             }
             .pickerStyle(.radioGroup)
             .horizontalRadioGroupLayout()
-            Picker("App Icon:", selection: $appIcon) {
+            Picker(L10n.string("App Icon:"), selection: $appIcon) {
                 ForEach(AppIcon.allCases.reversed().suffix(2)) { icon in
                     VStack {
                         ScaledImage(name: icon.previewName, length: length)

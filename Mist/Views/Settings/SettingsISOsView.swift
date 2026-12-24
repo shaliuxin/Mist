@@ -11,15 +11,15 @@ struct SettingsISOsView: View {
     @AppStorage("isoFilename")
     private var isoFilename: String = .isoFilenameTemplate
     private let imageName: String = "ISO"
-    private let title: String = "ISOs"
+    private let title: String = L10n.string("ISOs")
     // swiftlint:disable:next line_length
-    private let description: String = "ISOs are Bootable macOS Installer Disk Images that can be restored on external USB drives, or used with virtualization software (ie. [Parallels Desktop](https://www.parallels.com/au/products/desktop/), [UTM](https://mac.getutm.app), [VMware Fusion](https://www.vmware.com/au/products/fusion.html), [VirtualBox](https://www.virtualbox.org)).\n\n**Note:** ISOs are unavailable for building **OS X Mountain Lion 10.8 and older** on [Apple Silicon Macs](https://support.apple.com/en-us/HT211814)."
+    private let description: String = L10n.string("ISOs are Bootable macOS Installer Disk Images that can be restored on external USB drives, or used with virtualization software (ie. [Parallels Desktop](https://www.parallels.com/au/products/desktop/), [UTM](https://mac.getutm.app), [VMware Fusion](https://www.vmware.com/au/products/fusion.html), [VirtualBox](https://www.virtualbox.org)).\n\n**Note:** ISOs are unavailable for building **OS X Mountain Lion 10.8 and older** on [Apple Silicon Macs](https://support.apple.com/en-us/HT211814).")
 
     var body: some View {
         VStack(alignment: .leading) {
             SettingsHeaderView(imageName: imageName, title: title, description: description)
             PaddedDivider()
-            DynamicTextView(title: "ISO filename: ", text: $isoFilename, placeholder: .isoFilenameTemplate) { text in
+            DynamicTextView(title: L10n.string("ISO filename: "), text: $isoFilename, placeholder: .isoFilenameTemplate) { text in
                 text.stringWithSubstitutions(name: Installer.example.name, version: Installer.example.version, build: Installer.example.build)
             }
             FooterText(Installer.filenameDescription)
