@@ -44,4 +44,13 @@ final class MistTests: XCTestCase {
             XCTAssertEqual(bundle.localizedString(forKey: "Refresh", value: nil, table: nil), expected)
         }
     }
+
+    func testLocalizedNumericArguments() {
+        XCTAssertTrue(L10n.string("%@ bytes", Int(326)).hasPrefix("326"))
+        XCTAssertTrue(L10n.string("%@ bytes", UInt64(326)).hasPrefix("326"))
+        XCTAssertTrue(Double(326).bytesString().hasPrefix("326"))
+        XCTAssertTrue(UInt64(326).bytesString().hasPrefix("326"))
+        XCTAssertTrue(MistError.invalidTerminationStatus(status: 1, output: nil, error: nil).description.contains("1"))
+        XCTAssertTrue(MistError.invalidFileSize(invalid: 100, valid: 200).description.contains("100"))
+    }
 }

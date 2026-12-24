@@ -40,11 +40,11 @@ enum MistError: Error, Equatable {
         case .invalidDownloadResumeData:
             return L10n.string("Invalid download resume data")
         case let .invalidFileSize(invalid, valid):
-            return L10n.string("Invalid File Size: '%@', should be: '%@'", invalid, valid)
+            return L10n.string("Invalid File Size: '%@', should be: '%@'", "\(invalid)", "\(valid)")
         case let .invalidShasum(invalid, valid):
             return L10n.string("Invalid Shasum: '%@', should be: '%@'", invalid, valid)
         case let .invalidTerminationStatus(status, output, error):
-            var string: String = L10n.string("Invalid Termination Status: %@", status)
+            var string: String = L10n.string("Invalid Termination Status: %@", "\(status)")
 
             if
                 let output: String = output,

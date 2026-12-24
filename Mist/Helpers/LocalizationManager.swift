@@ -162,6 +162,51 @@ nonisolated enum L10n {
             return format
         }
 
-        return String(format: format, arguments: arguments)
+        return substituteArguments(in: format, with: arguments)
+    }
+
+    /// Replaces `%@` placeholders without invoking Foundation's Objective-C format interpreter.
+    ///
+    /// `String(format:arguments:)` treats every `%@` argument as an Objective-C object pointer.
+    /// Passing a numeric `CVarArg` (for example `Int` or `UInt64`) therefore crashes with
+    /// `EXC_BAD_ACCESS` when Foundation calls `respondsToSelector:` on the integer value.
+    /// Formatting arguments as strings here keeps all localized templates safe for numeric callers.
+    private static func substituteArguments(in format: String, with arguments: [CVarArg]) -> String {
+        var result: String = ""
+        var argumentIndex: Int = 0
+        var index: String.Index = format.startIndex
+
+        while index < format.endIndex {
+            let character: Character = format[index]
+
+            if
+                character == "%",
+                let nextIndex: String.Index = format.index(index, offsetBy: 1, limitedBy: format.endIndex) {
+                let nextCharacter: Character = format[nextIndex]
+
+                if nextCharacter == "%" {
+                    result.append("%")
+                    index = format.index(after: nextIndex)
+                    continue
+                }
+
+                if nextCharacter == "@" {
+                    if argumentIndex < arguments.count {
+                        result.append(String(describing: arguments[argumentIndex]))
+                        argumentIndex += 1
+                    } else {
+                        result.append("%@")
+                    }
+
+                    index = format.index(after: nextIndex)
+                    continue
+                }
+            }
+
+            result.append(character)
+            index = format.index(after: index)
+        }
+
+        return result
     }
 }
